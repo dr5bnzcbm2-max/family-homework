@@ -397,6 +397,76 @@
     margin:12px 0 0;padding:10px 11px;border-radius:12px;background:#f4ebdd;
     font-size:11px;line-height:1.65;color:#8a7860;letter-spacing:-.01em;word-break:keep-all;
   }
+
+  /* ---------- vault lock ---------- */
+  .lockpad{
+    margin:4px 0 0;padding:24px 18px 20px;border-radius:22px;text-align:center;
+    background:linear-gradient(#fdf8f0,#f9f1e5);border:1px solid #efe1cd;
+  }
+  .lockpad .licon{
+    width:56px;height:56px;margin:0 auto 13px;border-radius:18px;background:#f2e2cb;
+    display:grid;place-items:center;font-size:26px;
+    box-shadow:inset 0 0 0 1px rgba(139,76,29,.07);
+  }
+  .lockpad h3{margin:0;font-size:16.5px;line-height:1.3;font-weight:800;letter-spacing:-.03em;color:#2b2118}
+  .lockpad p{margin:9px 2px 0;font-size:12.5px;line-height:1.68;color:#86735a;letter-spacing:-.015em;word-break:keep-all}
+  .lockform{display:flex;gap:8px;margin:16px 0 0}
+  .lockinput{
+    flex:1;min-width:0;-webkit-appearance:none;appearance:none;
+    font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.4em;
+    text-align:center;color:#2b2118;background:#fff;
+    border:1px solid #e6d6c0;border-radius:13px;padding:13px 8px 13px 15px;line-height:1.1;
+  }
+  .lockinput::placeholder{font-size:13px;font-weight:600;letter-spacing:.04em;color:#c2b3a1}
+  .lockinput:focus{outline:2px solid rgba(139,76,29,.35);outline-offset:1px;border-color:#d9c2a3}
+  .lockbtn{
+    flex:none;border:0;border-radius:13px;background:var(--accent);color:#fff;
+    font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+    padding:0 20px;height:50px;cursor:pointer;
+    box-shadow:0 6px 14px rgba(139,76,29,.22);transition:transform .16s,opacity .2s;
+  }
+  .lockbtn:active{transform:scale(.97)}
+  .lockbtn:disabled{opacity:.55;box-shadow:none;cursor:default}
+  .lock-msg{margin:12px 0 0;min-height:17px;font-size:12px;font-weight:700;line-height:1.5;color:#c2410c}
+  .lock-msg.ok{color:#178a4b}
+  .lockpad.shake{animation:shake .34s}
+  .lockhint{margin:13px 0 0;font-size:10.5px;line-height:1.7;color:#a8957c;letter-spacing:-.01em;word-break:keep-all}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    22%{transform:translateX(-6px)}
+    48%{transform:translateX(5px)}
+    74%{transform:translateX(-3px)}
+  }
+  .lockbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:0 0 14px;padding:8px 8px 8px 13px;border-radius:14px;
+    background:#f6ecdc;border:1px solid #efdfc8;
+  }
+  .lbtxt{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#8a6a45;letter-spacing:-.02em}
+  .lbtxt i{font-style:normal;font-size:13px}
+  .lockoff{
+    flex:none;border:0;border-radius:10px;background:#fff;color:#8a5a24;
+    font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;
+    padding:8px 12px;cursor:pointer;box-shadow:0 1px 2px rgba(96,66,32,.13);
+    transition:transform .16s,background .18s;
+  }
+  .lockoff:active{transform:scale(.96);background:#f8eee0}
+
+  /* ---------- december calendar (decrypted) ---------- */
+  .cal{margin:20px -2px 0;padding:16px 14px 14px;border-radius:20px;background:#f6f2fa;border:1px solid #e9e1f1}
+  .cal .sect-head h3{color:#3f2d57}
+  .cal .sect-count{background:#e9e0f3;color:#6d4b8f}
+  .cal-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .cal-item{background:#fff;border:1px solid #ece5f3;border-radius:14px;padding:10px 12px 11px}
+  .cal-whenline{display:block;font-size:10.5px;font-weight:800;letter-spacing:.01em;color:#9a8ab0;font-variant-numeric:tabular-nums}
+  .cal-whenline b{color:#5c4480;font-weight:800}
+  .cal-whenline.today,.cal-whenline.today b{color:#b45309}
+  .cal-name{display:block;margin-top:3px;font-size:13.5px;font-weight:650;line-height:1.4;color:#2f261d;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+  .cal-place{display:block;margin-top:4px;font-size:11px;line-height:1.45;color:#8b7a63;letter-spacing:-.01em;word-break:keep-all}
+  .cal-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .cal-tag{font-size:10px;font-weight:800;letter-spacing:-.01em;color:#6d4b8f;background:#ece4f5;border-radius:999px;padding:3px 8px}
+  .cal-tag.holi{color:#b45309;background:#fbeedd}
+
   .live{
     position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
   }
@@ -436,7 +506,7 @@
   <section class="hero" aria-labelledby="heroTitle">
     <span class="badge">👑 피티엠수학학원 본부</span>
     <h1 id="heroTitle">5개 방이 대기 중이에요</h1>
-    <p class="hero-sub">방 이름을 누르면 그 방으로 들어가요. 원장실에서는 개인 일정도 직접 추가하고 관리할 수 있어요.</p>
+    <p class="hero-sub">방 이름을 누르면 그 방으로 들어가요. 원장실은 암호로 잠겨 있고, 열면 12월 일정과 개인 일정을 볼 수 있어요.</p>
     <button class="cta" id="ctaBtn" type="button">📅 내 개인 일정 바로 열기 <span aria-hidden="true">↗</span></button>
   </section>
 
@@ -467,7 +537,7 @@
     </div>
   </section>
 
-  <p class="notice">체크 표시와 메모, 직접 추가한 개인 일정은 이 브라우저(아이폰)에만 저장돼요. 공개 웹페이지에는 개인정보가 담기지 않아요.</p>
+  <p class="notice">체크 표시와 직접 추가한 일정은 이 브라우저(아이폰)에만 저장돼요. 원장실 일정은 암호로 잠근 암호문으로만 들어 있고, 공개 페이지에는 이름·연락처가 담기지 않아요.</p>
 </main>
 
 <div class="backdrop" id="backdrop" aria-hidden="true"></div>
@@ -554,6 +624,18 @@
   var ROOM_ORDER = ['director', 'elementary', 'secondary', 'resource', 'lounge'];
   var SCHED_KEY = 'ptm-map:v2:schedule';
   var MOTION_KEY = 'ptm-map:v2:motion';
+  var SESS_KEY = 'ptm-map:v2:vault-key';
+
+  /* Salt / IV / ciphertext only — the password is never stored here. */
+  var VAULT = {
+    v: 1,
+    kdf: 'PBKDF2-SHA256',
+    iter: 250000,
+    alg: 'AES-256-GCM',
+    salt: 'Z8gh9KBPKOoSCryZoGHFxw==',
+    iv: 'oWmURBIjzkRqKN4v',
+    ct: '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'
+  };
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -578,6 +660,12 @@
     get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
     del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  var sess = {
+    get: function (k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { window.sessionStorage.removeItem(k); } catch (e) {} }
   };
 
   function esc(s) {
@@ -689,7 +777,7 @@
   function schedSectionHTML() {
     return '<section class="sched" id="schedSection" aria-labelledby="schedHead">' +
       '<div class="sect-head">' +
-        '<h3 id="schedHead">📅 내 개인 일정</h3>' +
+        '<h3 id="schedHead">📝 내가 추가한 일정</h3>' +
         '<span class="sect-count" id="schedCount">0개</span>' +
       '</div>' +
       '<form class="sched-form" id="schedForm" autocomplete="off" novalidate>' +
@@ -704,8 +792,189 @@
       '</form>' +
       '<ul class="sched-list" id="schedList"></ul>' +
       '<p class="sched-empty" id="schedEmpty">아직 추가한 일정이 없어요. 위에서 날짜와 제목을 넣고 추가해 보세요.</p>' +
-      '<p class="sched-guide">🔒 12월 Apple 캘린더 동기화는 PIN 잠금을 설정한 뒤, 암호화된 상태로 연결할 예정이에요. 지금 추가한 일정은 이 브라우저(아이폰)에만 저장됩니다.</p>' +
+      '<p class="sched-guide">🔒 위의 12월 일정은 Apple 캘린더에서 가져와 암호로 잠가 둔 것이고, 여기서 추가한 일정은 이 브라우저(아이폰)에만 저장됩니다.</p>' +
     '</section>';
+  }
+
+  /* ---------- vault: decrypt December calendar ---------- */
+  var calData = null;
+  var calBusy = false;
+
+  function b64ToBytes(b64) {
+    var bin = window.atob(b64), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToB64(u8) {
+    var s = '';
+    for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+    return window.btoa(s);
+  }
+  function vaultReady() {
+    return !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder);
+  }
+  function deriveRawKey(pass) {
+    var enc = new TextEncoder().encode(pass);
+    return window.crypto.subtle.importKey('raw', enc, { name: 'PBKDF2' }, false, ['deriveBits'])
+      .then(function (base) {
+        return window.crypto.subtle.deriveBits(
+          { name: 'PBKDF2', salt: b64ToBytes(VAULT.salt), iterations: VAULT.iter, hash: 'SHA-256' },
+          base, 256
+        );
+      })
+      .then(function (bits) { return new Uint8Array(bits); });
+  }
+  function openVault(raw) {
+    return window.crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, true, ['decrypt'])
+      .then(function (key) {
+        return window.crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64ToBytes(VAULT.iv) }, key, b64ToBytes(VAULT.ct)
+        );
+      })
+      .then(function (buf) {
+        var data = JSON.parse(new TextDecoder().decode(new Uint8Array(buf)));
+        if (!data || !(data.events instanceof Array) || !data.events.length) throw new Error('bad payload');
+        return data;
+      });
+  }
+
+  function lockHTML() {
+    return '<div class="lockpad" id="lockPad">' +
+      '<div class="licon" aria-hidden="true">🔒</div>' +
+      '<h3>원장실은 잠겨 있어요</h3>' +
+      '<p>개인 일정은 암호문으로만 저장돼 있어요. 비밀번호를 넣으면 이 탭에서는 다시 넣지 않아도 됩니다.</p>' +
+      '<form class="lockform" id="lockForm" autocomplete="off" novalidate>' +
+        '<label class="live" for="lockPass">비밀번호</label>' +
+        '<input class="lockinput" id="lockPass" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="비밀번호" aria-describedby="lockMsg" enterkeyhint="go">' +
+        '<button class="lockbtn" id="lockBtn" type="submit">열기</button>' +
+      '</form>' +
+      '<p class="lock-msg" id="lockMsg" role="status" aria-live="polite"></p>' +
+      '<p class="lockhint">🔑 암호는 이 페이지에 저장되지 않아요. 일정은 암호문(salt · IV · ciphertext)으로만 들어 있고, 맞는 비밀번호로만 풀립니다.</p>' +
+    '</div>';
+  }
+
+  function lockBarHTML() {
+    return '<div class="lockbar">' +
+      '<span class="lbtxt"><i aria-hidden="true">🔓</i>암호 해제됨 · 이 탭 세션 동안 유지</span>' +
+      '<button class="lockoff" type="button" id="lockNow">🔒 잠그기</button>' +
+    '</div>';
+  }
+
+  function calWeekday(dateStr) {
+    var p = String(dateStr).split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] || '';
+  }
+  function md(dateStr) {
+    var p = String(dateStr).split('-');
+    return (+p[1]) + '/' + pad(+p[2]);
+  }
+  function calWhenLabel(ev) {
+    var out = '<b>' + esc(md(ev.start)) + '</b> ' + esc(calWeekday(ev.start));
+    if (ev.end && ev.end !== ev.start) out += ' – <b>' + esc(md(ev.end)) + '</b> ' + esc(calWeekday(ev.end));
+    if (ev.allDay) out += ' · 종일';
+    else if (ev.time) out += ' · ' + esc(ev.time) + (ev.endTime ? '–' + esc(ev.endTime) : '');
+    return out;
+  }
+  function calendarHTML() {
+    if (!calData || !(calData.events instanceof Array)) return '';
+    var list = calData.events.slice().sort(function (a, b) {
+      var ka = a.start + ' ' + (a.allDay ? '00:00' : (a.time || '00:00'));
+      var kb = b.start + ' ' + (b.allDay ? '00:00' : (b.time || '00:00'));
+      return ka < kb ? -1 : ka > kb ? 1 : 0;
+    });
+    var items = list.map(function (ev) {
+      var holi = !!(ev.cal && ev.cal.indexOf('공휴일') > -1);
+      return '<li class="cal-item">' +
+        '<span class="cal-whenline' + (ev.start === todayISO() ? ' today' : '') + '">' + calWhenLabel(ev) + '</span>' +
+        '<span class="cal-name">' + esc(ev.title) + '</span>' +
+        (ev.place ? '<span class="cal-place">📍 ' + esc(ev.place) + '</span>' : '') +
+        '<span class="cal-meta"><span class="cal-tag' + (holi ? ' holi' : '') + '">' + esc(ev.cal || 'Apple 캘린더') + '</span></span>' +
+      '</li>';
+    }).join('');
+    return '<section class="cal" id="calSection" aria-labelledby="calHead">' +
+      '<div class="sect-head">' +
+        '<h3 id="calHead">🗓️ ' + esc(calData.label || '12월') + ' 일정</h3>' +
+        '<span class="sect-count">' + list.length + '건</span>' +
+      '</div>' +
+      '<ul class="cal-list">' + items + '</ul>' +
+    '</section>';
+  }
+
+  function renderDirectorLock() {
+    currentRoom = 'director';
+    sheet.style.setProperty('--soft', '#f3e3cd');
+    sheetEmoji.textContent = '🔒';
+    sheetTitle.textContent = ROOMS.director.name;
+    sheetSub.textContent = 'DIRECTOR · 잠금';
+    sheetBody.innerHTML = lockHTML();
+    sheetBody.scrollTop = 0;
+    sheet.scrollTop = 0;
+  }
+
+  function lockMsg(text, ok) {
+    var el = $('lockMsg');
+    if (!el) return;
+    el.textContent = text || '';
+    if (ok) el.classList.add('ok'); else el.classList.remove('ok');
+  }
+
+  function submitLock(e) {
+    if (e) e.preventDefault();
+    if (calBusy) return;
+    var input = $('lockPass');
+    var pass = input ? (input.value || '') : '';
+    if (!pass) { lockMsg('비밀번호를 입력해 주세요.'); if (input) input.focus(); return; }
+    if (!vaultReady()) { lockMsg('이 브라우저에서는 잠금 해제를 지원하지 않아요. 최신 사파리·크롬에서 열어 주세요.'); return; }
+    calBusy = true;
+    var btn = $('lockBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '여는 중'; }
+    lockMsg('');
+    deriveRawKey(pass).then(function (raw) {
+      return openVault(raw).then(function (data) { return { raw: raw, data: data }; });
+    }).then(function (res) {
+      calBusy = false;
+      calData = res.data;
+      sess.set(SESS_KEY, bytesToB64(res.raw));
+      if (currentRoom === 'director') {
+        renderRoom('director');
+        window.requestAnimationFrame(function () {
+          var sec = $('calSection');
+          if (sec) sheet.scrollTop = Math.max(0, sec.offsetTop - 14);
+        });
+      }
+    }).catch(function () {
+      calBusy = false;
+      var b = $('lockBtn');
+      if (b) { b.disabled = false; b.textContent = '열기'; }
+      var pad = $('lockPad');
+      if (pad) { pad.classList.remove('shake'); void pad.offsetWidth; pad.classList.add('shake'); }
+      if (input) { input.value = ''; input.focus(); }
+      lockMsg('비밀번호가 맞지 않아요. 다시 입력해 주세요.');
+    });
+  }
+
+  function lockVault() {
+    calData = null;
+    sess.del(SESS_KEY);
+    if (currentRoom === 'director') {
+      renderDirectorLock();
+      sheet.scrollTop = 0;
+    }
+  }
+
+  function restoreVault() {
+    var raw = sess.get(SESS_KEY);
+    if (!raw || !vaultReady()) return;
+    var bytes;
+    try { bytes = b64ToBytes(raw); } catch (e) { sess.del(SESS_KEY); return; }
+    openVault(bytes).then(function (data) {
+      calData = data;
+      if (currentRoom === 'director' && $('lockPad')) renderRoom('director');
+    }).catch(function () {
+      calData = null;
+      sess.del(SESS_KEY);
+    });
   }
 
   /* ---------- room sheet ---------- */
@@ -715,7 +984,7 @@
     sheet.style.setProperty('--soft', r.soft);
     sheetEmoji.textContent = r.emoji;
     sheetTitle.textContent = r.name;
-    sheetSub.textContent = r.sub;
+    sheetSub.textContent = (id === 'director' && calData) ? 'DIRECTOR · 암호 해제됨' : r.sub;
 
     var chips = r.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('');
 
@@ -735,8 +1004,10 @@
     }).join('');
 
     sheetBody.innerHTML =
+      (id === 'director' ? lockBarHTML() : '') +
       '<div class="chips">' + chips + '</div>' +
       '<div class="rows">' + rows + '</div>' +
+      (id === 'director' ? calendarHTML() : '') +
       '<p class="note">' + esc(r.note) + '</p>' +
       '<div class="check-head">' +
         '<span class="check-title">오늘 체크</span>' +
@@ -770,7 +1041,8 @@
   function openRoom(id, trigger, focusSched) {
     if (!ROOMS[id]) return;
     lastFocus = trigger || null;
-    renderRoom(id);
+    var locked = (id === 'director' && !calData);
+    if (locked) renderDirectorLock(); else renderRoom(id);
     setActiveTab(id);
     Array.prototype.forEach.call(pins, function (p) {
       p.classList.toggle('is-active', p.getAttribute('data-room') === id);
@@ -865,15 +1137,23 @@
   });
 
   sheetBody.addEventListener('submit', function (e) {
-    if (e.target && e.target.id === 'schedForm') {
+    if (!e.target) return;
+    if (e.target.id === 'schedForm') {
       e.preventDefault();
       addSched(e.target);
+      return;
     }
+    if (e.target.id === 'lockForm') submitLock(e);
   });
 
   sheetBody.addEventListener('click', function (e) {
     var t = e.target;
     if (!t.closest) return;
+
+    if (t.closest('#lockNow')) {
+      lockVault();
+      return;
+    }
 
     var copyBtn = t.closest('.copy');
     if (copyBtn) {
@@ -976,6 +1256,7 @@
   sheet.addEventListener('pointercancel', onDragEnd);
 
   setActiveTab('map');
+  restoreVault();
 })();
 </script>
 </body>
