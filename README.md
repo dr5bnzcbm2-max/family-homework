@@ -21,4 +21,5 @@
 ## 구성
 
 - `index.html` — 앱 전체(단일 파일, 외부 의존성 없음)
+- `ptm-consult.html` — 피티엠수학학원 상담 안내·사전 정보 입력 페이지 (관리자: `?admin=1`)
 - `apple-touch-icon.png` — 홈 화면 아이콘

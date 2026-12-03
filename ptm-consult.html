@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d2544">
 <title>피티엠수학학원 | 상담 안내 &amp; 사전 정보 입력</title>
-<meta name="description" content="청주시 청원구 피티엠수학학원 초·중·고 수학 전문. 상담 진행 안내를 확인하고 사전 정보를 미리 남겨 주세요.">
+<meta name="description" content="청주시 청원구 주성동 피티엠수학학원. 소수정예 1:1 개별 맞춤수업, 학교별 교과서·기출 내신 대비, 매쓰프로 오답클리닉. 상담 진행 안내를 확인하고 사전 정보를 미리 남겨 주세요.">
 <style>
   /* ============================================================
      피티엠수학학원 상담 페이지
@@ -175,6 +175,20 @@
   .info-item dd{margin:2px 0 0; font-size:14.5px; font-weight:700; color:var(--ink); line-height:1.5; letter-spacing:-.015em}
   .info-item dd small{display:block; font-size:12.5px; font-weight:500; color:var(--muted); margin-top:2px; letter-spacing:0}
   .info-item a{color:var(--ink)}
+
+  /* 학원 핵심 강점 */
+  .features{display:grid; gap:10px; margin:16px 0 14px}
+  .feature{
+    display:flex; gap:13px; align-items:flex-start;
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:15px 16px;
+    box-shadow:var(--shadow-sm);
+  }
+  .feature-n{
+    flex:none; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--blue-soft); color:var(--blue); font-size:12px; font-weight:800;
+  }
+  .feature b{display:block; font-size:14.5px; font-weight:800; color:var(--navy); letter-spacing:-.02em; line-height:1.45}
+  .feature p{margin-top:4px; font-size:12.8px; color:var(--muted); line-height:1.62}
 
   /* 진행 안내 */
   .steps{position:relative; display:grid; gap:0}
@@ -504,6 +518,7 @@
   footer b{color:var(--ink-2); font-weight:750; font-size:12px}
   footer .frow{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:6px}
   footer a{color:#8b9cb0; text-decoration:underline}
+  footer a.blog{color:var(--blue); font-weight:700; text-decoration:none}
 
   @media (min-width:560px){
     .hero h1{font-size:33px}
@@ -544,7 +559,7 @@
     <div class="wrap hero-in">
       <span class="eyebrow"><span class="dot"></span><span id="hero-eyebrow">초·중·고 수학 전문 · 청주시 청원구</span></span>
       <h1>우리 아이 수학,<br>지금 <em>어디쯤</em>일까요?</h1>
-      <p>피티엠수학학원은 아이의 현재 수준을 먼저 확인하고, 학교 진도와 시험 일정에 맞춰 공부 계획을 세웁니다. 아래에서 상담을 신청하시면 원장님이 직접 확인한 뒤 연락드립니다.</p>
+      <p>소수정예 1:1 개별 맞춤수업으로 아이의 현재 수준부터 확인합니다. 학교별 교과서와 시험 범위에 맞춘 내신 대비, 매쓰프로 오답클리닉, 수업 녹화영상과 무료 보강까지. 아래에서 상담을 신청하시면 원장님이 직접 확인한 뒤 연락드립니다.</p>
       <div class="hero-cta">
         <a class="btn btn-white" href="#apply">상담 신청하기</a>
         <a class="btn btn-ghost" id="hero-call" href="tel:0430000000">전화로 문의</a>
@@ -552,15 +567,15 @@
       <ul class="trust">
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
-          <span>소수정예<br>개별 관리</span>
+          <span>소수정예<br>1:1 맞춤수업</span>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 1.5z"/><path d="M9 8h6"/></svg>
           <span>학교별<br>내신 대비</span>
         </li>
         <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.6A8.4 8.4 0 0 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
-          <span>정기<br>학부모 피드백</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/><path d="M3 21v-6h6"/></svg>
+          <span>매쓰프로<br>오답클리닉</span>
         </li>
       </ul>
     </div>
@@ -572,8 +587,33 @@
       <div class="sec-head">
         <span class="sec-label">ACADEMY</span>
         <h2 id="intro-title">피티엠수학학원 소개</h2>
-        <p id="intro-body">청주시 청원구에서 초·중·고등학생의 수학을 가르치는 수학 전문 학원입니다. 개념을 이해하는 힘을 먼저 기르고, 학교 시험과 내신에 바로 이어지도록 지도합니다.</p>
+        <p id="intro-body">청주시 청원구 주성동에서 초·중·고등학생의 수학을 가르치는 소수정예 1:1 개별 맞춤 학원입니다. 학생마다 이해 속도와 부족한 단원이 다른 만큼, 정해진 진도보다 아이의 현재 수준을 먼저 확인하고 필요한 부분을 채워 갑니다.</p>
+        <p id="intro-body-2">학교별 교과서와 시험 범위, 기출 유형에 맞춰 내신을 준비하고, 주말 시험대비 특강과 무료 보강으로 시험 직전까지 빈틈없이 관리합니다. 매쓰프로 맞춤 프린트와 1:1 오답클리닉으로 틀린 문제를 다시 확인하고, 고등 수업은 녹화 영상으로 재원생이 언제든 복습할 수 있습니다.</p>
       </div>
+
+      <ul class="features">
+        <li class="feature">
+          <div class="feature-n" aria-hidden="true">01</div>
+          <div>
+            <b>소수정예 1:1 개별 맞춤수업</b>
+            <p>학생별 진도와 수준에 맞춰 수업하고, 일반 수업 대비 약 1.5배의 수업량으로 배운 내용을 충분히 연습합니다.</p>
+          </div>
+        </li>
+        <li class="feature">
+          <div class="feature-n" aria-hidden="true">02</div>
+          <div>
+            <b>학교별 교과서·기출 내신 대비</b>
+            <p>학교별 교과서와 시험 범위, 기출 유형을 확인해 준비하고, 주말 시험대비 특강과 무료 보강을 운영합니다.</p>
+          </div>
+        </li>
+        <li class="feature">
+          <div class="feature-n" aria-hidden="true">03</div>
+          <div>
+            <b>매쓰프로 오답클리닉 &amp; 수업 녹화영상</b>
+            <p>맞춤 프린트를 QR로 채점하고 오답을 자동 기록해 다시 풀며, 고등 수업 녹화영상으로 재원생이 복습합니다.</p>
+          </div>
+        </li>
+      </ul>
 
       <dl class="info-list">
         <div class="info-item">
@@ -601,6 +641,15 @@
           <div>
             <dt>연락처</dt>
             <dd><a id="info-phone" href="tel:01040822426">010-4082-2426</a><small>상담 시간 외에는 문자로 남겨 주세요</small></dd>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v13H7l-3 3z"/><path d="M8 9h8M8 12.5h5"/></svg>
+          </div>
+          <div>
+            <dt>학원 블로그</dt>
+            <dd><a id="info-blog" href="https://blog.naver.com/tosukjyptm" target="_blank" rel="noopener noreferrer">네이버 블로그 바로가기</a><small>학교별 시험 일정·내신 성과·수업 소식 보기</small></dd>
           </div>
         </div>
       </dl>
@@ -856,6 +905,11 @@
         <span>·</span>
         <span>© <span id="ft-year">2026</span> PTM Math Academy</span>
       </div>
+      <div class="frow">
+        <a class="blog" id="ft-blog" href="https://blog.naver.com/tosukjyptm" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+        <span>·</span>
+        <span>학원등록번호 제5509호</span>
+      </div>
     </footer>
   </div>
 </main>
@@ -925,7 +979,9 @@ var CONFIG = {
   phone: '010-4082-2426',                            // ← 학원 대표번호
   hours: '평일 14:00 ~ 21:00 · 토 10:00 ~ 15:00',    // ← 실제 상담 가능 시간
   hoursNote: '일요일·공휴일 휴무',
-  intro: '청주시 청원구에서 초·중·고등학생의 수학을 가르치는 수학 전문 학원입니다. 개념을 이해하는 힘을 먼저 기르고, 학교 시험과 내신에 바로 이어지도록 지도합니다.',
+  blog: 'https://blog.naver.com/tosukjyptm',  // ← 학원 네이버 블로그
+  intro: '청주시 청원구 주성동에서 초·중·고등학생의 수학을 가르치는 소수정예 1:1 개별 맞춤 학원입니다. 학생마다 이해 속도와 부족한 단원이 다른 만큼, 정해진 진도보다 아이의 현재 수준을 먼저 확인하고 필요한 부분을 채워 갑니다.',
+  intro2: '학교별 교과서와 시험 범위, 기출 유형에 맞춰 내신을 준비하고, 주말 시험대비 특강과 무료 보강으로 시험 직전까지 빈틈없이 관리합니다. 매쓰프로 맞춤 프린트와 1:1 오답클리닉으로 틀린 문제를 다시 확인하고, 고등 수업은 녹화 영상으로 재원생이 언제든 복습할 수 있습니다.',
   notice: '수강료와 시간표는 상담 시 자세히 안내드립니다. 시험 대비 특강 일정은 학원으로 문의해 주세요.', // ← 공지 문구
   adminPin: '0915',        // ← 관리자 화면 비밀번호 (?admin=1)
   dbUrl: 'https://family-homework-4f0ef-default-rtdb.firebaseio.com/ptm-consultations'
@@ -943,6 +999,7 @@ var CONFIG = {
   txt('hero-eyebrow', CONFIG.tagline + ' · ' + CONFIG.region);
   txt('intro-title', CONFIG.name + ' 소개');
   txt('intro-body', CONFIG.intro);
+  txt('intro-body-2', CONFIG.intro2);
   txt('ft-name', CONFIG.name);
   txt('ft-address', CONFIG.address);
   txt('ft-phone', CONFIG.phone);
@@ -962,6 +1019,10 @@ var CONFIG = {
   }
   var ph = document.getElementById('info-phone');
   if (ph) { ph.textContent = CONFIG.phone; ph.href = tel; }
+  var bl = document.getElementById('info-blog');
+  if (bl) { bl.href = CONFIG.blog; }
+  var fbl = document.getElementById('ft-blog');
+  if (fbl) { fbl.href = CONFIG.blog; }
   document.getElementById('tb-call').href = tel;
   document.getElementById('hero-call').href = tel;
   document.getElementById('done-call').href = tel;
