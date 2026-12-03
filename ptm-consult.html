@@ -175,6 +175,12 @@
   .info-item dd{margin:2px 0 0; font-size:14.5px; font-weight:700; color:var(--ink); line-height:1.5; letter-spacing:-.015em}
   .info-item dd small{display:block; font-size:12.5px; font-weight:500; color:var(--muted); margin-top:2px; letter-spacing:0}
   .info-item a{color:var(--ink)}
+  .info-item a#info-blog{
+    display:inline-flex; align-items:center; gap:4px; min-height:36px; padding:0 12px; margin-top:4px;
+    border-radius:9px; background:var(--blue-soft); color:var(--blue);
+    font-size:13.5px; font-weight:750; letter-spacing:-.01em;
+  }
+  .info-item a#info-blog:after{content:"↗"; font-size:12px; font-weight:800}
 
   /* 학원 핵심 강점 */
   .features{display:grid; gap:10px; margin:16px 0 14px}
@@ -518,7 +524,7 @@
   footer b{color:var(--ink-2); font-weight:750; font-size:12px}
   footer .frow{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:6px}
   footer a{color:#8b9cb0; text-decoration:underline}
-  footer a.blog{color:var(--blue); font-weight:700; text-decoration:none}
+  footer a.blog{color:var(--blue); font-weight:700; text-decoration:none; display:inline-block; padding:5px 2px 5px 0}
 
   @media (min-width:560px){
     .hero h1{font-size:33px}
