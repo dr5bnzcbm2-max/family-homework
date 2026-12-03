@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2544">
+<title>피티엠수학학원 | 상담 안내 &amp; 사전 정보 입력</title>
+<meta name="description" content="청주시 청원구 피티엠수학학원 초·중·고 수학 전문. 상담 진행 안내를 확인하고 사전 정보를 미리 남겨 주세요.">
+<style>
+  /* ============================================================
+     피티엠수학학원 상담 페이지
+     - 색/문구/주소/시간/PIN은 아래 CSS 변수와 스크립트의 CONFIG에서 수정
+     ============================================================ */
+  :root{
+    --navy:#0d2544;
+    --navy-2:#153a63;
+    --navy-3:#1d4d7f;
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --blue-soft:#e8f0fd;
+    --sky:#f4f8fd;
+    --ink:#12283f;
+    --ink-2:#31465e;
+    --muted:#61748b;
+    --line:#e1e9f3;
+    --line-2:#cfdcea;
+    --bg:#f5f8fc;
+    --white:#fff;
+    --ok:#0f8a5f;
+    --ok-soft:#e7f6ef;
+    --warn:#b42318;
+    --warn-soft:#fdecea;
+    --radius:18px;
+    --shadow-sm:0 1px 2px rgba(13,37,68,.05), 0 2px 8px rgba(13,37,68,.05);
+    --shadow:0 2px 6px rgba(13,37,68,.05), 0 12px 28px rgba(13,37,68,.08);
+    --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+           "Pretendard Variable", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--font); font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+  }
+  img,svg{display:block}
+  a{color:var(--blue); text-decoration:none}
+  button{font-family:inherit}
+  h1,h2,h3,h4,p{margin:0}
+  ul{margin:0; padding:0; list-style:none}
+
+  .wrap{width:100%; max-width:620px; margin:0 auto; padding:0 18px}
+  .section{padding:34px 0}
+  .section + .section{padding-top:6px}
+
+  /* ---------- 상단 바 ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:30;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:620px; margin:0 auto; padding:0 18px;
+    height:58px; display:flex; align-items:center; gap:11px;
+  }
+  .mark{
+    width:34px; height:34px; border-radius:10px; flex:none;
+    background:linear-gradient(150deg, var(--navy-3), var(--navy));
+    color:#fff; display:grid; place-items:center;
+    font-weight:800; font-size:15px; letter-spacing:.02em;
+    box-shadow:0 3px 8px rgba(13,37,68,.22);
+  }
+  .topbar-name{font-size:15.5px; font-weight:750; letter-spacing:-.02em; color:var(--navy); line-height:1.2}
+  .topbar-sub{font-size:11.5px; color:var(--muted); letter-spacing:0; margin-top:1px}
+  .topbar-call{
+    margin-left:auto; display:inline-flex; align-items:center; gap:6px;
+    height:36px; padding:0 13px; border-radius:999px;
+    border:1px solid var(--line-2); background:#fff; color:var(--navy);
+    font-size:13px; font-weight:700;
+  }
+  .topbar-call svg{width:15px; height:15px}
+
+  /* ---------- 히어로 ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:linear-gradient(158deg, #14355b 0%, var(--navy) 52%, #0a1d35 100%);
+    color:#fff; padding:38px 0 40px;
+  }
+  .hero:before{
+    content:""; position:absolute; width:340px; height:340px; border-radius:50%;
+    right:-130px; top:-150px;
+    background:radial-gradient(circle at 40% 40%, rgba(82,146,247,.5), rgba(82,146,247,0) 68%);
+  }
+  .hero:after{
+    content:""; position:absolute; width:280px; height:280px; border-radius:50%;
+    left:-120px; bottom:-170px;
+    background:radial-gradient(circle at 50% 50%, rgba(41,98,180,.42), rgba(41,98,180,0) 70%);
+  }
+  .hero-in{position:relative; z-index:1}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:12px; font-weight:700; letter-spacing:.06em;
+    color:#bcd6f8; background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.16);
+    padding:6px 11px; border-radius:999px;
+  }
+  .eyebrow .dot{width:5px; height:5px; border-radius:50%; background:#6fb0ff}
+  .hero h1{
+    margin-top:16px; font-size:29px; line-height:1.34; font-weight:800;
+    letter-spacing:-.035em;
+  }
+  .hero h1 em{font-style:normal; color:#8dc0ff}
+  .hero p{
+    margin-top:13px; font-size:14.5px; line-height:1.72; color:#c8d9ec;
+    max-width:30em;
+  }
+  .hero-cta{display:flex; gap:9px; margin-top:22px; flex-wrap:wrap}
+  .btn{
+    -webkit-appearance:none; appearance:none; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border-radius:13px; border:1px solid transparent;
+    font-weight:750; font-size:15px; letter-spacing:-.015em;
+    min-height:50px; padding:0 20px;
+    transition:transform .12s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:linear-gradient(160deg, #2f7bf5, var(--blue)); color:#fff; box-shadow:0 6px 18px rgba(37,99,235,.34)}
+  .btn-white{background:#fff; color:var(--navy); box-shadow:0 6px 18px rgba(4,15,30,.26)}
+  .btn-ghost{background:rgba(255,255,255,.08); color:#dce9fa; border-color:rgba(255,255,255,.24)}
+  .btn-outline{background:#fff; color:var(--navy); border-color:var(--line-2); box-shadow:var(--shadow-sm)}
+  .btn-block{width:100%}
+  .hero-cta .btn{flex:1 1 auto; min-width:150px}
+
+  .trust{
+    margin-top:26px; padding-top:20px; border-top:1px solid rgba(255,255,255,.13);
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+  }
+  .trust li{display:flex; flex-direction:column; gap:5px; text-align:center; align-items:center}
+  .trust svg{width:19px; height:19px; color:#8dc0ff}
+  .trust span{font-size:11.5px; color:#c3d5e9; line-height:1.45; font-weight:600; letter-spacing:-.01em}
+
+  /* ---------- 섹션 헤더 ---------- */
+  .sec-head{margin-bottom:16px}
+  .sec-label{
+    display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.1em;
+    color:var(--blue); background:var(--blue-soft);
+    padding:4px 9px; border-radius:6px; margin-bottom:10px;
+  }
+  .sec-head h2{font-size:20px; font-weight:800; letter-spacing:-.035em; line-height:1.4}
+  .sec-head p{margin-top:7px; font-size:13.5px; color:var(--muted); line-height:1.65}
+
+  /* ---------- 카드 ---------- */
+  .card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+  }
+  .pad{padding:20px}
+
+  /* 학원 정보 타일 */
+  .info-list{display:grid; gap:10px}
+  .info-item{
+    display:flex; gap:13px; align-items:flex-start;
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:15px 16px;
+  }
+  .info-ico{
+    flex:none; width:36px; height:36px; border-radius:10px; display:grid; place-items:center;
+    background:var(--blue-soft); color:var(--blue);
+  }
+  .info-ico svg{width:17px; height:17px}
+  .info-item dt{font-size:12px; font-weight:700; color:var(--muted); letter-spacing:0}
+  .info-item dd{margin:2px 0 0; font-size:14.5px; font-weight:700; color:var(--ink); line-height:1.5; letter-spacing:-.015em}
+  .info-item dd small{display:block; font-size:12.5px; font-weight:500; color:var(--muted); margin-top:2px; letter-spacing:0}
+  .info-item a{color:var(--ink)}
+
+  /* 진행 안내 */
+  .steps{position:relative; display:grid; gap:0}
+  .step{display:flex; gap:14px; padding:0 0 20px; position:relative}
+  .step:last-child{padding-bottom:0}
+  .step:not(:last-child):before{
+    content:""; position:absolute; left:15px; top:34px; bottom:2px; width:1.5px;
+    background:linear-gradient(180deg, var(--line-2), var(--line));
+  }
+  .step-n{
+    flex:none; width:31px; height:31px; border-radius:50%; display:grid; place-items:center;
+    background:#fff; border:1.5px solid var(--line-2); color:var(--navy);
+    font-size:12.5px; font-weight:800; position:relative; z-index:1;
+  }
+  .step.on .step-n{background:var(--navy); border-color:var(--navy); color:#fff}
+  .step h3{font-size:14.5px; font-weight:750; letter-spacing:-.02em; padding-top:5px}
+  .step p{font-size:13px; color:var(--muted); line-height:1.62; margin-top:3px}
+
+  /* 상담 방식 */
+  .methods{display:grid; gap:10px; grid-template-columns:1fr 1fr}
+  .method-card{
+    background:#fff; border:1px solid var(--line); border-radius:15px; padding:16px;
+  }
+  .method-card .mt{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:750; letter-spacing:-.02em}
+  .method-card .mt svg{width:17px; height:17px; color:var(--blue)}
+  .method-card p{font-size:12.5px; color:var(--muted); line-height:1.6; margin-top:7px}
+  .method-card .meta{display:block; margin-top:9px; font-size:11.5px; font-weight:700; color:var(--navy-3)}
+
+  /* 공지 */
+  .notice{
+    display:flex; gap:11px; background:#fbfdff; border:1px dashed var(--line-2);
+    border-radius:14px; padding:14px 15px; margin-top:14px;
+  }
+  .notice svg{width:16px; height:16px; color:var(--blue); flex:none; margin-top:2px}
+  .notice p{font-size:12.5px; color:var(--ink-2); line-height:1.65}
+  .notice b{font-weight:750}
+
+  /* ---------- 폼 ---------- */
+  .form-card{overflow:hidden; box-shadow:var(--shadow)}
+  .form-top{
+    padding:22px 20px 18px; border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, #fbfdff, #fff);
+  }
+  .form-top .tag{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:11.5px; font-weight:800; color:var(--blue);
+    background:var(--blue-soft); padding:4px 9px; border-radius:6px;
+    letter-spacing:.02em;
+  }
+  .form-top h2{font-size:19.5px; font-weight:800; letter-spacing:-.035em; margin-top:10px; line-height:1.4}
+  .form-top p{font-size:13px; color:var(--muted); margin-top:6px; line-height:1.6}
+
+  .form-body{padding:20px}
+  .field + .field{margin-top:19px}
+  .field > label.flabel,
+  .field > .flabel{
+    display:flex; align-items:center; gap:6px;
+    font-size:13.5px; font-weight:750; color:var(--ink); letter-spacing:-.02em;
+    margin-bottom:8px;
+  }
+  .req{
+    font-size:10.5px; font-weight:800; color:#fff; background:var(--blue);
+    padding:2px 6px; border-radius:5px; letter-spacing:.02em;
+  }
+  .opt{
+    font-size:10.5px; font-weight:700; color:var(--muted); background:#eef3f9;
+    padding:2px 6px; border-radius:5px;
+  }
+  .hint{font-size:12px; color:var(--muted); font-weight:500; margin-left:auto; letter-spacing:0}
+
+  .input, .select, .textarea{
+    width:100%; -webkit-appearance:none; appearance:none;
+    border:1px solid var(--line-2); border-radius:12px; background:#fff;
+    color:var(--ink); font-size:16px; font-family:inherit;
+    padding:13px 14px; min-height:50px; line-height:1.4;
+    transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    letter-spacing:-.01em;
+  }
+  .textarea{min-height:104px; resize:vertical; padding-top:13px; line-height:1.6}
+  .input::placeholder, .textarea::placeholder{color:#9aabbd; letter-spacing:0; font-size:14.5px}
+  .input:focus, .select:focus, .textarea:focus{
+    outline:none; border-color:var(--blue);
+    box-shadow:0 0 0 3.5px rgba(37,99,235,.13);
+  }
+  .select{
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2361748b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center;
+    padding-right:38px;
+  }
+  .input[aria-invalid="true"], .select[aria-invalid="true"], .textarea[aria-invalid="true"]{
+    border-color:#e5a09a; background:#fffdfd;
+  }
+  .err{
+    display:none; margin-top:6px;
+    font-size:12.5px; font-weight:600; color:var(--warn);
+    align-items:center; gap:5px; letter-spacing:0;
+  }
+  .err.show{display:flex}
+  .err svg{width:13px; height:13px; flex:none}
+
+  /* 급수 세그먼트 */
+  .segment{display:grid; grid-template-columns:repeat(3,1fr); gap:7px}
+  .seg-btn{
+    -webkit-appearance:none; appearance:none; cursor:pointer;
+    min-height:50px; border-radius:12px; border:1px solid var(--line-2); background:#fff;
+    color:var(--ink-2); font-size:14.5px; font-weight:700; letter-spacing:-.02em;
+    transition:all .14s ease;
+  }
+  .seg-btn[aria-checked="true"]{
+    background:var(--navy); border-color:var(--navy); color:#fff;
+    box-shadow:0 4px 12px rgba(13,37,68,.2);
+  }
+  .seg-btn:active{transform:scale(.985)}
+
+  .row-2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+
+  /* 상담 방식 선택 */
+  .choice-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .choice{
+    position:relative; display:block; cursor:pointer;
+    border:1px solid var(--line-2); border-radius:13px; background:#fff;
+    padding:13px 13px 13px 39px; min-height:56px;
+    transition:all .14s ease;
+  }
+  .choice input{
+    position:absolute; opacity:0; width:1px; height:1px; margin:0;
+  }
+  .choice .radio{
+    position:absolute; left:13px; top:15px; width:18px; height:18px; border-radius:50%;
+    border:1.5px solid var(--line-2); background:#fff; transition:all .14s ease;
+  }
+  .choice .radio:after{
+    content:""; position:absolute; inset:3.5px; border-radius:50%; background:var(--blue);
+    transform:scale(0); transition:transform .14s ease;
+  }
+  .choice input:checked ~ .radio{border-color:var(--blue)}
+  .choice input:checked ~ .radio:after{transform:scale(1)}
+  .choice input:checked ~ .ct{color:var(--navy)}
+  .choice:has(input:checked){border-color:var(--blue); background:#f7faff; box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+  .choice input:focus-visible ~ .radio{box-shadow:0 0 0 3px rgba(37,99,235,.2)}
+  .choice .ct{display:block; font-size:14px; font-weight:750; color:var(--ink-2); letter-spacing:-.02em; line-height:1.35}
+  .choice .cs{display:block; font-size:11.5px; color:var(--muted); margin-top:2px; letter-spacing:0; line-height:1.4}
+
+  /* 동의 */
+  .consent{
+    border:1px solid var(--line); border-radius:14px; padding:15px; background:#fbfdff;
+  }
+  .consent .ck{display:flex; align-items:flex-start; gap:10px; cursor:pointer}
+  .consent input{
+    -webkit-appearance:none; appearance:none; flex:none;
+    width:22px; height:22px; border-radius:7px; border:1.5px solid var(--line-2);
+    background:#fff; margin:0; position:relative; cursor:pointer; transition:all .14s ease;
+  }
+  .consent input:checked{background:var(--blue); border-color:var(--blue)}
+  .consent input:checked:after{
+    content:""; position:absolute; left:7px; top:3px; width:5px; height:10px;
+    border:solid #fff; border-width:0 2.2px 2.2px 0; transform:rotate(43deg);
+  }
+  .consent .cl{font-size:13px; font-weight:650; color:var(--ink-2); line-height:1.55; letter-spacing:-.015em}
+  .consent .cl b{color:var(--blue); font-weight:800}
+  .consent details{margin-top:9px; padding-top:9px; border-top:1px solid var(--line)}
+  .consent summary{
+    list-style:none; cursor:pointer; font-size:12px; font-weight:700; color:var(--muted);
+    display:flex; align-items:center; gap:5px;
+  }
+  .consent summary::-webkit-details-marker{display:none}
+  .consent summary svg{width:12px; height:12px; transition:transform .15s ease}
+  .consent details[open] summary svg{transform:rotate(180deg)}
+  .consent .terms{
+    margin-top:8px; font-size:11.5px; color:var(--muted); line-height:1.75;
+  }
+  .consent .terms b{color:var(--ink-2); font-weight:700}
+
+  .counter{text-align:right; font-size:11.5px; color:#93a4b7; margin-top:5px; letter-spacing:0}
+
+  .submit-wrap{margin-top:22px}
+  .btn-submit{
+    min-height:54px; font-size:16.5px; font-weight:800; letter-spacing:-.02em;
+    background:linear-gradient(160deg, #2f7bf5 0%, var(--blue) 55%, var(--blue-dark) 100%);
+    color:#fff; box-shadow:0 8px 22px rgba(37,99,235,.3);
+    border-radius:14px; width:100%;
+  }
+  .btn-submit:disabled{opacity:.72; box-shadow:none}
+  .btn-submit .spin{
+    width:17px; height:17px; border-radius:50%;
+    border:2px solid rgba(255,255,255,.42); border-top-color:#fff;
+    animation:spin .7s linear infinite; display:none;
+  }
+  .btn-submit.loading .spin{display:block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .fineprint{
+    margin-top:11px; text-align:center; font-size:11.5px; color:#8b9cb0; line-height:1.6;
+  }
+  .form-error{
+    display:none; margin-top:14px; padding:12px 14px; border-radius:11px;
+    background:var(--warn-soft); border:1px solid #f3ccc7;
+    font-size:12.5px; color:#8f2019; line-height:1.6;
+  }
+  .form-error.show{display:block}
+  .form-error b{font-weight:800}
+
+  /* 완료 화면 */
+  .done{display:none; padding:30px 22px 26px; text-align:center}
+  .done.show{display:block; animation:rise .4s ease both}
+  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  .done .check{
+    width:64px; height:64px; border-radius:50%; margin:0 auto 16px;
+    background:var(--ok-soft); display:grid; place-items:center;
+  }
+  .done .check svg{width:29px; height:29px; color:var(--ok)}
+  .done h2{font-size:20px; font-weight:800; letter-spacing:-.035em; line-height:1.45}
+  .done p{margin-top:9px; font-size:13.5px; color:var(--muted); line-height:1.7}
+  .done .summary{
+    margin-top:20px; text-align:left; border:1px solid var(--line); border-radius:13px;
+    background:#fbfdff; padding:15px 16px;
+  }
+  .done .summary dl{display:grid; grid-template-columns:auto 1fr; gap:7px 12px; margin:0}
+  .done .summary dt{font-size:12px; color:var(--muted); font-weight:600; white-space:nowrap}
+  .done .summary dd{margin:0; font-size:12.5px; font-weight:650; color:var(--ink-2); word-break:break-all}
+  .done .acts{display:grid; gap:9px; margin-top:18px}
+
+  /* ---------- 관리자 ---------- */
+  .gate{
+    position:fixed; inset:0; z-index:100; display:none;
+    background:linear-gradient(165deg, #14355b, var(--navy) 60%, #08182b);
+    padding:24px; overflow:auto;
+  }
+  .gate.show{display:block}
+  .gate-in{max-width:360px; margin:9vh auto 0; text-align:center; color:#fff}
+  .gate .mark{width:46px; height:46px; border-radius:13px; margin:0 auto 16px; font-size:19px}
+  .gate h2{font-size:19px; font-weight:800; letter-spacing:-.03em}
+  .gate p{font-size:12.5px; color:#b9cde3; margin-top:7px; line-height:1.6}
+  .pin-row{display:flex; gap:9px; margin-top:22px}
+  .pin-input{
+    flex:1; min-width:0; height:54px; border-radius:13px; border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.1); color:#fff; font-size:20px; letter-spacing:.4em;
+    text-align:center; font-weight:700; font-family:inherit; padding-left:.4em;
+  }
+  .pin-input::placeholder{color:#8fa9c6; letter-spacing:.3em; font-size:16px}
+  .pin-input:focus{outline:none; border-color:#6fb0ff; box-shadow:0 0 0 3px rgba(111,176,255,.2)}
+  .pin-btn{height:54px; padding:0 20px; border-radius:13px; border:0; cursor:pointer;
+    background:#fff; color:var(--navy); font-size:15px; font-weight:800}
+  .pin-err{display:none; margin-top:11px; font-size:12.5px; color:#ffb4ab}
+  .pin-err.show{display:block; animation:shake .32s}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)} 20%{transform:translateX(-5px)}
+    45%{transform:translateX(4px)} 70%{transform:translateX(-2px)}
+  }
+  .gate .backlink{display:inline-block; margin-top:22px; font-size:12px; color:#9db6d1; text-decoration:underline}
+
+  /* 관리자 목록 */
+  .admin{display:none; padding-bottom:40px}
+  .admin.show{display:block}
+  body.is-admin #parent-view,
+  body.is-admin .topbar,
+  body.is-admin .hero,
+  body.is-admin .parent-only{display:none !important}
+  .admin-bar{
+    background:linear-gradient(165deg, #14355b, var(--navy) 70%);
+    color:#fff; padding:20px 0 22px;
+  }
+  .admin-bar .ab-in{max-width:620px; margin:0 auto; padding:0 18px}
+  .admin-bar .ab-top{display:flex; align-items:center; gap:10px}
+  .admin-bar h1{font-size:17.5px; font-weight:800; letter-spacing:-.03em}
+  .admin-bar .ab-sub{font-size:11.5px; color:#b9cde3; margin-top:2px}
+  .admin-bar .ab-acts{margin-left:auto; display:flex; gap:7px}
+  .icon-btn{
+    height:34px; padding:0 12px; border-radius:9px; border:1px solid rgba(255,255,255,.24);
+    background:rgba(255,255,255,.1); color:#e6f0fb; font-size:12px; font-weight:700; cursor:pointer;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .icon-btn svg{width:13px; height:13px}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:16px}
+  .stat{
+    background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.14);
+    border-radius:12px; padding:11px 13px;
+  }
+  .stat b{display:block; font-size:20px; font-weight:800; letter-spacing:-.02em}
+  .stat span{font-size:11px; color:#b9cde3}
+
+  .list{padding:18px 18px 0}
+  .list-head{display:flex; align-items:baseline; gap:8px; margin-bottom:11px}
+  .list-head h2{font-size:14.5px; font-weight:800; letter-spacing:-.02em}
+  .list-head span{font-size:11.5px; color:var(--muted); margin-left:auto}
+  .entry{
+    background:#fff; border:1px solid var(--line); border-radius:15px;
+    padding:15px 16px; margin-bottom:10px; box-shadow:var(--shadow-sm);
+  }
+  .entry-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .entry-name{font-size:15.5px; font-weight:800; letter-spacing:-.02em}
+  .badge{
+    font-size:11px; font-weight:800; padding:2.5px 7px; border-radius:6px;
+    background:var(--blue-soft); color:var(--blue-dark); letter-spacing:0;
+  }
+  .badge.visit{background:#f0eafd; color:#5b3cc4}
+  .entry-time{margin-left:auto; font-size:11px; color:#93a4b7; letter-spacing:0}
+  .entry-rows{margin-top:10px; display:grid; gap:4px}
+  .entry-row{display:flex; gap:8px; font-size:12.5px; line-height:1.55}
+  .entry-row .k{flex:none; width:52px; color:var(--muted); font-weight:600; font-size:11.5px; padding-top:1px}
+  .entry-row .v{color:var(--ink-2); font-weight:600; word-break:break-all; letter-spacing:-.01em}
+  .entry-row .v a{font-weight:800; color:var(--navy)}
+  .entry-msg{
+    margin-top:11px; padding:11px 12px; background:#fbfdff; border:1px solid var(--line);
+    border-radius:10px; font-size:12.5px; color:var(--ink-2); line-height:1.65;
+    white-space:pre-wrap; word-break:break-word;
+  }
+  .entry-foot{display:flex; align-items:center; gap:8px; margin-top:11px}
+  .entry-foot .call{
+    display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 14px;
+    border-radius:10px; background:var(--navy); color:#fff; font-size:12.5px; font-weight:750;
+  }
+  .entry-foot .call svg{width:13px; height:13px}
+  .entry-foot .when{margin-left:auto; font-size:11px; color:#93a4b7}
+  .empty{
+    text-align:center; padding:44px 20px; color:var(--muted);
+    background:#fff; border:1px dashed var(--line-2); border-radius:15px;
+  }
+  .empty b{display:block; font-size:14px; color:var(--ink-2); margin-bottom:5px}
+  .empty span{font-size:12px; line-height:1.6}
+  .loading-list{padding:36px 0; text-align:center; color:var(--muted); font-size:13px}
+
+  /* ---------- 푸터 ---------- */
+  footer{
+    margin-top:8px; padding:24px 0 34px; border-top:1px solid var(--line);
+    color:#8b9cb0; font-size:11.5px; line-height:1.75;
+  }
+  footer b{color:var(--ink-2); font-weight:750; font-size:12px}
+  footer .frow{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:6px}
+  footer a{color:#8b9cb0; text-decoration:underline}
+
+  @media (min-width:560px){
+    .hero h1{font-size:33px}
+    .form-body,.pad{padding:24px}
+    .section{padding:40px 0}
+  }
+  @media (max-width:360px){
+    .methods,.choice-grid,.row-2{grid-template-columns:1fr}
+    .hero h1{font-size:26px}
+    .trust span{font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 상단 바 ============ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="mark" aria-hidden="true">P</div>
+    <div>
+      <div class="topbar-name" id="tb-name">피티엠수학학원</div>
+      <div class="topbar-sub" id="tb-sub">초·중·고 수학 전문 · 상담 안내</div>
+    </div>
+    <a class="topbar-call" id="tb-call" href="tel:0430000000">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span id="tb-call-text">전화</span>
+    </a>
+  </div>
+</header>
+
+<main id="parent-view">
+
+  <!-- ============ 히어로 ============ -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <span class="eyebrow"><span class="dot"></span><span id="hero-eyebrow">초·중·고 수학 전문 · 청주시 청원구</span></span>
+      <h1>우리 아이 수학,<br>지금 <em>어디쯤</em>일까요?</h1>
+      <p>피티엠수학학원은 아이의 현재 수준을 먼저 확인하고, 학교 진도와 시험 일정에 맞춰 공부 계획을 세웁니다. 아래에서 상담을 신청하시면 원장님이 직접 확인한 뒤 연락드립니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-white" href="#apply">상담 신청하기</a>
+        <a class="btn btn-ghost" id="hero-call" href="tel:0430000000">전화로 문의</a>
+      </div>
+      <ul class="trust">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          <span>소수정예<br>개별 관리</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 1.5z"/><path d="M9 8h6"/></svg>
+          <span>학교별<br>내신 대비</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.6A8.4 8.4 0 0 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+          <span>정기<br>학부모 피드백</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 학원 안내 ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">ACADEMY</span>
+        <h2 id="intro-title">피티엠수학학원 소개</h2>
+        <p id="intro-body">청주시 청원구에서 초·중·고등학생의 수학을 가르치는 수학 전문 학원입니다. 개념을 이해하는 힘을 먼저 기르고, 학교 시험과 내신에 바로 이어지도록 지도합니다.</p>
+      </div>
+
+      <dl class="info-list">
+        <div class="info-item">
+          <div class="info-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <dt>위치</dt>
+            <dd id="info-address">충북 청주시 청원구 충청대로 168 302호<small id="info-address-note">건물 내 주차 가능</small></dd>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+          </div>
+          <div>
+            <dt>상담 가능 시간</dt>
+            <dd id="info-hours">평일 14:00 ~ 21:00 · 토 10:00 ~ 15:00<small id="info-hours-note">일요일·공휴일 휴무</small></dd>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <dt>연락처</dt>
+            <dd><a id="info-phone" href="tel:01040822426">010-4082-2426</a><small>상담 시간 외에는 문자로 남겨 주세요</small></dd>
+          </div>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ 상담 진행 안내 ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">PROCESS</span>
+        <h2>상담 진행 안내</h2>
+        <p>세 단계로 진행됩니다. 사전 정보를 미리 남겨 주시면 상담이 더 정확하고 빨라집니다.</p>
+      </div>
+      <div class="card pad">
+        <div class="steps">
+          <div class="step on">
+            <div class="step-n">01</div>
+            <div>
+              <h3>사전 정보 입력</h3>
+              <p>아래 신청서에 학생 정보와 궁금한 점을 남겨 주세요. 1분이면 충분합니다.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">02</div>
+            <div>
+              <h3>원장님 확인 후 연락</h3>
+              <p>접수된 내용을 원장님이 직접 확인하고, 남겨 주신 번호로 연락드립니다.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">03</div>
+            <div>
+              <h3>방문 또는 전화 상담</h3>
+              <p>희망하시는 방식으로 상담을 진행합니다. 방문 상담 시 간단한 수준 확인이 함께 이뤄집니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="methods" style="margin-top:12px">
+        <div class="method-card">
+          <div class="mt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            방문 상담
+          </div>
+          <p>학원에서 아이의 현재 수준을 확인하고 학습 방향을 함께 정합니다.</p>
+          <span class="meta">약 40~50분</span>
+        </div>
+        <div class="method-card">
+          <div class="mt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            전화 상담
+          </div>
+          <p>학습 상황과 고민을 편하게 이야기 나누는 간단한 상담입니다.</p>
+          <span class="meta">약 10~15분</span>
+        </div>
+      </div>
+
+      <div class="notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <p id="notice-text"><b>안내</b> 수강료와 시간표는 상담 시 자세히 안내드립니다. 시험 대비 특강 일정은 학원으로 문의해 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 신청서 ============ -->
+  <section class="section" id="apply">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">APPLY</span>
+        <h2>상담 사전 정보 입력</h2>
+        <p>아래 내용을 남겨 주시면 원장님이 확인 후 연락드립니다. 표시된 항목은 꼭 입력해 주세요.</p>
+      </div>
+
+      <div class="card form-card">
+        <div class="form-top parent-only">
+          <span class="tag">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            1분이면 끝나요
+          </span>
+          <h2>학부모 · 학생 정보</h2>
+          <p>상담에 필요한 최소한의 정보만 받습니다.</p>
+        </div>
+
+        <!-- 입력 폼 -->
+        <form class="form-body" id="apply-form" novalidate autocomplete="on">
+          <div class="field">
+            <label class="flabel" for="f-name">학생 이름 <span class="req">필수</span></label>
+            <input class="input" id="f-name" name="studentName" type="text" placeholder="예: 김하늘"
+                   maxlength="30" autocomplete="off" aria-describedby="e-name">
+            <div class="err" id="e-name" role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              <span>학생 이름을 입력해 주세요.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel" id="level-label">학교 / 학년 <span class="req">필수</span></span>
+            <div class="segment" role="radiogroup" aria-labelledby="level-label" id="level-group">
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-level="초등">초등</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-level="중등">중등</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-level="고등">고등</button>
+            </div>
+            <input type="hidden" id="f-level" name="schoolLevel" value="">
+            <div class="err" id="e-level" role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              <span>초등·중등·고등 중에서 선택해 주세요.</span>
+            </div>
+            <div class="row-2" style="margin-top:9px">
+              <div>
+                <select class="select" id="f-grade" name="grade" aria-label="학년" aria-describedby="e-grade">
+                  <option value="">학년 선택</option>
+                </select>
+                <div class="err" id="e-grade" role="alert">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+                  <span>학년을 선택해 주세요.</span>
+                </div>
+              </div>
+              <div>
+                <input class="input" id="f-school" name="schoolName" type="text" placeholder="학교명 (선택)"
+                       maxlength="30" autocomplete="off" aria-label="학교명">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="f-phone">보호자 연락처 <span class="req">필수</span></label>
+            <input class="input" id="f-phone" name="guardianPhone" type="tel" inputmode="numeric"
+                   placeholder="010-0000-0000" maxlength="13" autocomplete="tel" aria-describedby="e-phone">
+            <div class="err" id="e-phone" role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              <span>연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel">희망 상담 방식 <span class="req">필수</span></span>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="method" value="전화 상담">
+                <span class="radio" aria-hidden="true"></span>
+                <span class="ct">전화 상담</span>
+                <span class="cs">편한 시간에 전화로</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="method" value="방문 상담">
+                <span class="radio" aria-hidden="true"></span>
+                <span class="ct">방문 상담</span>
+                <span class="cs">학원에서 직접</span>
+              </label>
+            </div>
+            <div class="err" id="e-method" role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              <span>상담 방식을 선택해 주세요.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="f-time">희망 시간대 <span class="opt">선택</span>
+              <span class="hint">되도록 맞춰 드릴게요</span>
+            </label>
+            <select class="select" id="f-time" name="preferredTime">
+              <option value="">선택해 주세요</option>
+              <option>평일 오전 (10:00 ~ 12:00)</option>
+              <option>평일 오후 (13:00 ~ 17:00)</option>
+              <option>평일 저녁 (18:00 ~ 21:00)</option>
+              <option>토요일 오전 (10:00 ~ 12:00)</option>
+              <option>토요일 오후 (13:00 ~ 15:00)</option>
+              <option>아무 때나 괜찮아요</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="f-message">현재 학습 상황 · 문의 사항 <span class="opt">선택</span></label>
+            <textarea class="textarea" id="f-message" name="message" maxlength="500"
+                      placeholder="예) 중2인데 수학이 60점대에서 안 올라요. 개념은 아는데 응용 문제를 어려워합니다."
+                      aria-describedby="cnt-message"></textarea>
+            <div class="counter" id="cnt-message">0 / 500</div>
+          </div>
+
+          <div class="field">
+            <div class="consent">
+              <label class="ck" for="f-consent">
+                <input type="checkbox" id="f-consent" name="consent">
+                <span class="cl"><b>[필수]</b> 상담을 위한 개인정보 수집·이용에 동의합니다.</span>
+              </label>
+              <details>
+                <summary>
+                  수집 항목과 보유 기간 보기
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </summary>
+                <div class="terms">
+                  <b>수집 항목</b> 학생 이름, 학교·학년, 보호자 연락처, 상담 희망 내용<br>
+                  <b>수집·이용 목적</b> 상담 진행 및 안내 연락<br>
+                  <b>보유·이용 기간</b> 상담 완료 후 6개월 이내 파기<br>
+                  <b>동의 거부 권리</b> 동의하지 않으실 수 있으며, 이 경우 상담 접수가 어렵습니다.
+                </div>
+              </details>
+            </div>
+            <div class="err" id="e-consent" role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              <span>개인정보 수집·이용에 동의해 주세요.</span>
+            </div>
+          </div>
+
+          <div class="form-error" id="form-error" role="alert"></div>
+
+          <div class="submit-wrap">
+            <button type="submit" class="btn btn-submit" id="submit-btn">
+              <span class="spin" aria-hidden="true"></span>
+              <span id="submit-label">상담 신청하기</span>
+            </button>
+            <p class="fineprint">입력하신 정보는 상담 목적으로만 사용되며, 다른 곳에 공개되지 않습니다.</p>
+          </div>
+        </form>
+
+        <!-- 접수 완료 -->
+        <div class="done" id="done" role="status" aria-live="polite">
+          <div class="check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h2>상담 신청이 접수되었습니다!</h2>
+          <p>원장님 확인 후 연락드리겠습니다.<br>보통 하루 안에 연락드리고 있어요.</p>
+          <div class="summary">
+            <dl>
+              <dt>학생</dt><dd id="sum-name">-</dd>
+              <dt>학교·학년</dt><dd id="sum-school">-</dd>
+              <dt>연락처</dt><dd id="sum-phone">-</dd>
+              <dt>상담 방식</dt><dd id="sum-method">-</dd>
+              <dt>희망 시간</dt><dd id="sum-time">-</dd>
+            </dl>
+          </div>
+          <div class="acts">
+            <a class="btn btn-outline btn-block" id="done-call" href="tel:0430000000">전화로 바로 문의하기</a>
+            <button type="button" class="btn btn-block" id="again-btn" style="background:transparent; color:var(--muted); font-weight:700; font-size:14px; min-height:44px">다른 학생으로 추가 신청하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer class="parent-only">
+      <b id="ft-name">피티엠수학학원</b>
+      <div class="frow">
+        <span id="ft-address">충북 청주시 청원구 충청대로 168 302호</span>
+        <span>·</span>
+        <a id="ft-phone" href="tel:01040822426">010-4082-2426</a>
+      </div>
+      <div class="frow">
+        <span>초·중·고 수학 전문</span>
+        <span>·</span>
+        <span>© <span id="ft-year">2026</span> PTM Math Academy</span>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<!-- ============ 관리자: PIN ============ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-in">
+    <div class="mark" aria-hidden="true">P</div>
+    <h2 id="gate-title">관리자 확인</h2>
+    <p>원장님 전용 화면입니다.<br>접수된 상담 신청을 확인하시려면 비밀번호를 입력해 주세요.</p>
+    <form id="pin-form" autocomplete="off">
+      <div class="pin-row">
+        <input class="pin-input" id="pin-input" type="password" inputmode="numeric" maxlength="8"
+               placeholder="••••" aria-label="관리자 비밀번호">
+        <button class="pin-btn" type="submit" id="pin-btn">확인</button>
+      </div>
+      <div class="pin-err" id="pin-err" role="alert">비밀번호가 맞지 않습니다. 다시 확인해 주세요.</div>
+    </form>
+    <a class="backlink" href="./" id="gate-back">상담 신청 페이지로 돌아가기</a>
+  </div>
+</div>
+
+<!-- ============ 관리자: 목록 ============ -->
+<section class="admin" id="admin-view">
+  <div class="admin-bar">
+    <div class="ab-in">
+      <div class="ab-top">
+        <div>
+          <h1>상담 신청 관리</h1>
+          <div class="ab-sub" id="admin-sub">피티엠수학학원 · 원장님 전용</div>
+        </div>
+        <div class="ab-acts">
+          <button type="button" class="icon-btn" id="refresh-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+            새로고침
+          </button>
+          <button type="button" class="icon-btn" id="logout-btn">나가기</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stat-today">0</b><span>오늘 접수</span></div>
+        <div class="stat"><b id="stat-total">0</b><span>전체 접수</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap list">
+    <div class="list-head">
+      <h2>접수 목록</h2>
+      <span id="list-updated"></span>
+    </div>
+    <div id="admin-list">
+      <div class="loading-list">불러오는 중…</div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   1. 설정 — 여기만 고치면 페이지 내용이 바뀝니다
+   ============================================================ */
+var CONFIG = {
+  name: '피티엠수학학원',
+  region: '청주시 청원구',
+  tagline: '초·중·고 수학 전문',
+  address: '충북 청주시 청원구 충청대로 168 302호',   // ← 학원 주소
+  addressNote: '건물 내 주차 가능',                  // ← 주차 안내
+  phone: '010-4082-2426',                            // ← 학원 대표번호
+  hours: '평일 14:00 ~ 21:00 · 토 10:00 ~ 15:00',    // ← 실제 상담 가능 시간
+  hoursNote: '일요일·공휴일 휴무',
+  intro: '청주시 청원구에서 초·중·고등학생의 수학을 가르치는 수학 전문 학원입니다. 개념을 이해하는 힘을 먼저 기르고, 학교 시험과 내신에 바로 이어지도록 지도합니다.',
+  notice: '수강료와 시간표는 상담 시 자세히 안내드립니다. 시험 대비 특강 일정은 학원으로 문의해 주세요.', // ← 공지 문구
+  adminPin: '0915',        // ← 관리자 화면 비밀번호 (?admin=1)
+  dbUrl: 'https://family-homework-4f0ef-default-rtdb.firebaseio.com/ptm-consultations'
+};
+
+/* ============================================================
+   2. 화면에 설정 반영
+   ============================================================ */
+(function applyConfig(){
+  function txt(id, v){ var el = document.getElementById(id); if (el) { el.textContent = v; } }
+  var tel = 'tel:' + String(CONFIG.phone).replace(/[^0-9]/g, '');
+  txt('tb-name', CONFIG.name);
+  txt('tb-sub', CONFIG.tagline + ' · 상담 안내');
+  txt('tb-call-text', CONFIG.phone);
+  txt('hero-eyebrow', CONFIG.tagline + ' · ' + CONFIG.region);
+  txt('intro-title', CONFIG.name + ' 소개');
+  txt('intro-body', CONFIG.intro);
+  txt('ft-name', CONFIG.name);
+  txt('ft-address', CONFIG.address);
+  txt('ft-phone', CONFIG.phone);
+  txt('ft-year', String(new Date().getFullYear()));
+  txt('info-hours', CONFIG.hours);
+  txt('info-hours-note', CONFIG.hoursNote);
+  txt('info-address-note', CONFIG.addressNote);
+  document.title = CONFIG.name + ' | 상담 안내 & 사전 정보 입력';
+
+  var addr = document.getElementById('info-address');
+  if (addr) {
+    addr.textContent = CONFIG.address;
+    var note = document.createElement('small');
+    note.id = 'info-address-note';
+    note.textContent = CONFIG.addressNote;
+    addr.appendChild(note);
+  }
+  var ph = document.getElementById('info-phone');
+  if (ph) { ph.textContent = CONFIG.phone; ph.href = tel; }
+  document.getElementById('tb-call').href = tel;
+  document.getElementById('hero-call').href = tel;
+  document.getElementById('done-call').href = tel;
+  document.getElementById('ft-phone').href = tel;
+
+  var nt = document.getElementById('notice-text');
+  if (nt) {
+    nt.innerHTML = '';
+    var b = document.createElement('b');
+    b.textContent = '안내';
+    nt.appendChild(b);
+    nt.appendChild(document.createTextNode(' ' + CONFIG.notice));
+  }
+})();
+
+/* ============================================================
+   3. 폼 동작 (검증 · 전송 · 완료 화면)
+   ============================================================ */
+var GRADES = {
+  '초등': ['초등 1학년','초등 2학년','초등 3학년','초등 4학년','초등 5학년','초등 6학년'],
+  '중등': ['중등 1학년','중등 2학년','중등 3학년'],
+  '고등': ['고등 1학년','고등 2학년','고등 3학년']
+};
+
+var $ = function (id) { return document.getElementById(id); };
+
+function phoneDigits(v) { return String(v || '').replace(/[^0-9]/g, ''); }
+
+function formatPhone(v) {
+  var d = phoneDigits(v).slice(0, 11);
+  if (d.length < 4) { return d; }
+  if (d.length < 8) { return d.slice(0, 3) + '-' + d.slice(3); }
+  if (d.length === 10) { return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6); }
+  return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+}
+
+function isValidPhone(v) {
+  return /^01[0-9]-\d{3,4}-\d{4}$/.test(String(v || ''));
+}
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function nowLocalString(d) {
+  d = d || new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+         ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+
+/* --- 급수 선택 → 학년 목록 갱신 --- */
+function setLevel(level) {
+  $('f-level').value = level;
+  var btns = document.querySelectorAll('#level-group .seg-btn');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute('aria-checked', btns[i].getAttribute('data-level') === level ? 'true' : 'false');
+  }
+  var sel = $('f-grade');
+  sel.innerHTML = '';
+  var first = document.createElement('option');
+  first.value = '';
+  first.textContent = '학년 선택';
+  sel.appendChild(first);
+  (GRADES[level] || []).forEach(function (g) {
+    var o = document.createElement('option');
+    o.value = g;
+    o.textContent = g.replace(' ', ' ');
+    sel.appendChild(o);
+  });
+  clearErr('e-level');
+}
+
+(function bindLevel() {
+  var btns = document.querySelectorAll('#level-group .seg-btn');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () { setLevel(this.getAttribute('data-level')); });
+  }
+})();
+
+/* --- 연락처 자동 포맷 --- */
+$('f-phone').addEventListener('input', function () {
+  var atEnd = this.selectionStart === this.value.length;
+  var next = formatPhone(this.value);
+  this.value = next;
+  if (atEnd) { try { this.setSelectionRange(next.length, next.length); } catch (e) {} }
+  if (isValidPhone(next)) { clearErr('e-phone'); }
+});
+
+/* --- 글자 수 --- */
+$('f-message').addEventListener('input', function () {
+  $('cnt-message').textContent = this.value.length + ' / 500';
+});
+
+/* --- 오류 표시 도우미 --- */
+function showErr(id) {
+  var el = $(id);
+  if (el) { el.classList.add('show'); }
+}
+function clearErr(id) {
+  var el = $(id);
+  if (el) { el.classList.remove('show'); }
+}
+function mark(id, bad) {
+  var el = $(id);
+  if (!el) { return; }
+  if (bad) { el.setAttribute('aria-invalid', 'true'); } else { el.removeAttribute('aria-invalid'); }
+}
+function resetErrors() {
+  ['e-name','e-level','e-grade','e-phone','e-method','e-consent'].forEach(clearErr);
+  ['f-name','f-grade','f-phone'].forEach(function (id) { mark(id, false); });
+  $('form-error').classList.remove('show');
+}
+
+/* --- 검증 --- */
+function collect() {
+  var methodEl = document.querySelector('input[name="method"]:checked');
+  return {
+    studentName: $('f-name').value.trim(),
+    schoolLevel: $('f-level').value,
+    grade: $('f-grade').value,
+    schoolName: $('f-school').value.trim(),
+    guardianPhone: $('f-phone').value.trim(),
+    method: methodEl ? methodEl.value : '',
+    preferredTime: $('f-time').value,
+    message: $('f-message').value.trim(),
+    consent: $('f-consent').checked
+  };
+}
+
+function validate(d) {
+  var firstBad = null;
+  function bad(errId, focusId, fieldId) {
+    showErr(errId);
+    if (fieldId) { mark(fieldId, true); }
+    if (!firstBad) { firstBad = focusId; }
+  }
+  clearErr('e-name'); clearErr('e-level'); clearErr('e-grade');
+  clearErr('e-phone'); clearErr('e-method'); clearErr('e-consent');
+  mark('f-name', false); mark('f-grade', false); mark('f-phone', false);
+
+  if (!d.studentName) { bad('e-name', 'f-name', 'f-name'); }
+  if (!d.schoolLevel) { bad('e-level', 'f-level', null); }
+  if (d.schoolLevel && !d.grade) { bad('e-grade', 'f-grade', 'f-grade'); }
+  if (!isValidPhone(d.guardianPhone)) { bad('e-phone', 'f-phone', 'f-phone'); }
+  if (!d.method) { bad('e-method', null, null); }
+  if (!d.consent) { bad('e-consent', null, null); }
+
+  return { ok: !firstBad && d.consent, firstBad: firstBad };
+}
+
+/* --- 전송 --- */
+var submitting = false;
+
+function setLoading(on) {
+  submitting = on;
+  var btn = $('submit-btn');
+  btn.disabled = on;
+  btn.classList.toggle('loading', on);
+  $('submit-label').textContent = on ? '접수 중…' : '상담 신청하기';
+}
+
+function showFormError(html) {
+  var box = $('form-error');
+  box.innerHTML = html;
+  box.classList.add('show');
+}
+
+function submitApplication(d) {
+  setLoading(true);
+  $('form-error').classList.remove('show');
+
+  var now = new Date();
+  var payload = {
+    studentName: d.studentName,
+    schoolLevel: d.schoolLevel,
+    grade: d.grade,
+    schoolName: d.schoolName || '',
+    guardianPhone: d.guardianPhone,
+    method: d.method,
+    preferredTime: d.preferredTime || '상관없음',
+    message: d.message || '',
+    consent: true,
+    consentAt: now.toISOString(),
+    createdAt: now.toISOString(),
+    createdAtLocal: nowLocalString(now),
+    source: 'ptm-consult'
+  };
+
+  if (typeof fetch !== 'function') {
+    setLoading(false);
+    showFormError('<b>접수가 어려운 환경입니다.</b> 문자로 학생 이름·학년·연락처를 보내 주시면 바로 확인하겠습니다.');
+    return;
+  }
+
+  fetch(CONFIG.dbUrl + '.json', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    cache: 'no-store'
+  }).then(function (res) {
+    if (!res || !res.ok) { throw new Error('http ' + (res ? res.status : '?')); }
+    return res.json().catch(function () { return null; });
+  }).then(function () {
+    setLoading(false);
+    showDone(d);
+  }).catch(function () {
+    setLoading(false);
+    showFormError('<b>접수가 완료되지 않았습니다.</b> 잠시 후 다시 눌러 주시거나, 아래 번호로 전화 주세요. ' +
+      '<a href="tel:' + phoneDigits(CONFIG.phone) + '" style="font-weight:800">' + CONFIG.phone + '</a>');
+  });
+}
+
+$('apply-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (submitting) { return; }
+  var d = collect();
+  var v = validate(d);
+  if (!v.ok) {
+    if (v.firstBad) {
+      var el = $(v.firstBad);
+      if (el && el.focus) { el.focus(); }
+      if (v.firstBad === 'f-level') { $('f-name').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }
+    return;
+  }
+  submitApplication(d);
+});
+
+/* --- 완료 화면 --- */
+function showDone(d) {
+  $('sum-name').textContent = d.studentName;
+  $('sum-school').textContent = (d.schoolName ? d.schoolName + ' · ' : '') + d.grade;
+  $('sum-phone').textContent = d.guardianPhone;
+  $('sum-method').textContent = d.method;
+  $('sum-time').textContent = d.preferredTime || '상관없음';
+
+  $('apply-form').style.display = 'none';
+  $('done').classList.add('show');
+  $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+$('again-btn').addEventListener('click', function () {
+  $('apply-form').reset();
+  $('f-level').value = '';
+  var btns = document.querySelectorAll('#level-group .seg-btn');
+  for (var i = 0; i < btns.length; i++) { btns[i].setAttribute('aria-checked', 'false'); }
+  setLevel('');
+  $('f-grade').innerHTML = '<option value="">학년 선택</option>';
+  $('cnt-message').textContent = '0 / 500';
+  resetErrors();
+  $('done').classList.remove('show');
+  $('apply-form').style.display = '';
+  $('apply').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+/* ============================================================
+   4. 관리자 모드 (?admin=1)
+   ============================================================ */
+function isAdminRequested() {
+  return /(?:^|[?&])admin=1(?:&|$)/.test(window.location.search) ||
+         window.location.hash === '#admin';
+}
+
+var adminState = { entries: [], timer: null, loading: false };
+
+function enterAdmin() {
+  document.body.classList.add('is-admin');
+  $('gate').classList.remove('show');
+  $('admin-view').classList.add('show');
+  loadEntries();
+  if (adminState.timer) { clearInterval(adminState.timer); }
+  adminState.timer = setInterval(function () {
+    if (!document.hidden) { loadEntries(true); }
+  }, 60000);
+}
+
+function leaveAdmin() {
+  try { window.sessionStorage.removeItem('ptm-admin'); } catch (e) {}
+  if (adminState.timer) { clearInterval(adminState.timer); }
+  adminState.timer = null;
+  document.body.classList.remove('is-admin');
+  $('admin-view').classList.remove('show');
+  $('gate').classList.remove('show');
+  try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+}
+
+(function initAdmin() {
+  if (!isAdminRequested()) { return; }
+  document.body.classList.add('is-admin');
+  var unlocked = false;
+  try { unlocked = window.sessionStorage.getItem('ptm-admin') === '1'; } catch (e) {}
+  if (unlocked) { enterAdmin(); return; }
+  $('gate').classList.add('show');
+  setTimeout(function () { var p = $('pin-input'); if (p) { p.focus(); } }, 120);
+})();
+
+$('pin-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = $('pin-input').value.trim();
+  if (v && v === String(CONFIG.adminPin)) {
+    try { window.sessionStorage.setItem('ptm-admin', '1'); } catch (e) {}
+    $('pin-input').value = '';
+    $('pin-err').classList.remove('show');
+    enterAdmin();
+  } else {
+    var err = $('pin-err');
+    err.classList.remove('show');
+    void err.offsetWidth;
+    err.classList.add('show');
+    $('pin-input').select && $('pin-input').select();
+  }
+});
+
+$('gate-back').addEventListener('click', function (e) {
+  e.preventDefault();
+  try { history.replaceState(null, '', window.location.pathname); } catch (err) {}
+  window.location.reload();
+});
+
+$('logout-btn').addEventListener('click', leaveAdmin);
+$('refresh-btn').addEventListener('click', function () { loadEntries(); });
+
+/* --- 시간 표시 --- */
+function parseWhen(v) {
+  if (!v) { return null; }
+  var d = new Date(v);
+  return isNaN(d.getTime()) ? null : d;
+}
+function relativeTime(d) {
+  if (!d) { return ''; }
+  var diff = (Date.now() - d.getTime()) / 1000;
+  if (diff < 60) { return '방금'; }
+  if (diff < 3600) { return Math.floor(diff / 60) + '분 전'; }
+  if (diff < 86400) { return Math.floor(diff / 3600) + '시간 전'; }
+  if (diff < 86400 * 7) { return Math.floor(diff / 86400) + '일 전'; }
+  return (d.getMonth() + 1) + '/' + d.getDate();
+}
+function sameDay(a, b) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function telHref(phone) { return 'tel:' + phoneDigits(phone); }
+
+function renderEntries() {
+  var list = $('admin-list');
+  var items = adminState.entries.slice().sort(function (a, b) {
+    var ta = parseWhen(a.createdAt);
+    var tb = parseWhen(b.createdAt);
+    return (tb ? tb.getTime() : 0) - (ta ? ta.getTime() : 0);
+  });
+
+  var today = new Date();
+  var todayCount = 0;
+  items.forEach(function (it) {
+    var d = parseWhen(it.createdAt);
+    if (d && sameDay(d, today)) { todayCount++; }
+  });
+  $('stat-today').textContent = String(todayCount);
+  $('stat-total').textContent = String(items.length);
+
+  if (!items.length) {
+    list.innerHTML = '<div class="empty"><b>아직 접수된 상담이 없습니다.</b>' +
+      '<span>학부모님이 신청서를 보내면 이곳에 바로 표시됩니다.</span></div>';
+    return;
+  }
+
+  var html = '';
+  items.forEach(function (it) {
+    var d = parseWhen(it.createdAt);
+    var school = [it.schoolName, it.grade].filter(Boolean).join(' · ');
+    var isVisit = String(it.method || '').indexOf('방문') >= 0;
+    html += '<article class="entry" data-key="' + esc(it._key) + '">' +
+      '<div class="entry-top">' +
+        '<span class="entry-name">' + esc(it.studentName || '이름 없음') + '</span>' +
+        '<span class="badge">' + esc(it.schoolLevel || '-') + '</span>' +
+        '<span class="badge' + (isVisit ? ' visit' : '') + '">' + esc(it.method || '-') + '</span>' +
+        '<span class="entry-time">' + esc(relativeTime(d)) + '</span>' +
+      '</div>' +
+      '<div class="entry-rows">' +
+        '<div class="entry-row"><span class="k">학교</span><span class="v">' + esc(school || '-') + '</span></div>' +
+        '<div class="entry-row"><span class="k">연락처</span><span class="v"><a href="' + esc(telHref(it.guardianPhone)) + '">' + esc(it.guardianPhone || '-') + '</a></span></div>' +
+        '<div class="entry-row"><span class="k">희망</span><span class="v">' + esc(it.method || '-') + ' · ' + esc(it.preferredTime || '시간 무관') + '</span></div>' +
+      '</div>' +
+      (it.message ? '<div class="entry-msg">' + esc(it.message) + '</div>' : '') +
+      '<div class="entry-foot">' +
+        '<a class="call" href="' + esc(telHref(it.guardianPhone)) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
+          '전화 걸기</a>' +
+        '<span class="when">' + esc(it.createdAtLocal || '') + '</span>' +
+      '</div>' +
+    '</article>';
+  });
+  list.innerHTML = html;
+}
+
+function loadEntries(silent) {
+  if (adminState.loading) { return; }
+  adminState.loading = true;
+  if (!silent) {
+    $('admin-list').innerHTML = '<div class="loading-list">불러오는 중…</div>';
+  }
+  fetch(CONFIG.dbUrl + '.json', { method: 'GET', cache: 'no-store' })
+    .then(function (res) {
+      if (!res || !res.ok) { throw new Error('http ' + (res ? res.status : '?')); }
+      return res.json();
+    })
+    .then(function (data) {
+      var arr = [];
+      if (data && typeof data === 'object') {
+        Object.keys(data).forEach(function (k) {
+          var v = data[k];
+          if (v && typeof v === 'object') {
+            v._key = k;
+            arr.push(v);
+          }
+        });
+      }
+      adminState.entries = arr;
+      renderEntries();
+      var now = new Date();
+      $('list-updated').textContent = '방금 업데이트 ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    })
+    .catch(function () {
+      $('admin-list').innerHTML = '<div class="empty"><b>목록을 불러오지 못했습니다.</b>' +
+        '<span>인터넷 연결을 확인하신 뒤 새로고침을 눌러 주세요.</span></div>';
+      $('list-updated').textContent = '';
+    })
+    .then(function () { adminState.loading = false; });
+}
+
+/* 테스트/자동화에서 쓰는 최소 노출 */
+window.PTM = {
+  config: CONFIG,
+  formatPhone: formatPhone,
+  isValidPhone: isValidPhone,
+  setLevel: setLevel,
+  collect: collect,
+  validate: validate,
+  admin: adminState
+};
+</script>
+</body>
+</html>
