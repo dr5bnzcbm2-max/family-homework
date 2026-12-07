@@ -382,29 +382,6 @@
   }
   .ch-item:last-child { border-bottom: none; }
   .ch-item a { font-weight: 700; color: var(--blue); text-decoration: none; }
-  .reset-wrap {
-    margin-top: 16px;
-    text-align: center;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .reset-btn {
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .reset-confirm {
-    display: none;
-    gap: 8px;
-    justify-content: center;
-    align-items: center;
-    margin-top: 8px;
-  }
-  .reset-confirm.show { display: flex; }
   .empty {
     text-align: center;
     padding: 36px 16px;
@@ -503,14 +480,6 @@
     </div>
   </details>
 
-  <div class="reset-wrap">
-    <button type="button" class="reset-btn" id="reset-ask">체크 기록 초기화</button>
-    <div class="reset-confirm" id="reset-confirm">
-      <span>모든 체크를 지울까요?</span>
-      <button type="button" class="reset-btn" id="reset-yes" style="color:var(--accent);border-color:var(--accent)">지우기</button>
-      <button type="button" class="reset-btn" id="reset-no">취소</button>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -1166,20 +1135,6 @@ const unseenBtn = document.getElementById('unseen-btn');
 unseenBtn.onclick = () => {
   unseenOnly = !unseenOnly;
   unseenBtn.classList.toggle('active', unseenOnly);
-  renderContent();
-};
-
-const resetAsk = document.getElementById('reset-ask');
-const resetConfirm = document.getElementById('reset-confirm');
-resetAsk.onclick = () => resetConfirm.classList.add('show');
-document.getElementById('reset-no').onclick = () => resetConfirm.classList.remove('show');
-document.getElementById('reset-yes').onclick = () => {
-  Object.keys(doneMap).forEach(k => writeLocal(k, false));
-  Object.keys(doneMap).forEach(k => { delete doneMap[k]; });
-  remoteAt = Date.now();
-  queuePush(0);
-  resetConfirm.classList.remove('show');
-  updateStats();
   renderContent();
 };
 
