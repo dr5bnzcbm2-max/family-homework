@@ -68,6 +68,20 @@ button{font-family:inherit;color:inherit}
 .date{font-size:13px;font-weight:800;color:#2B78AD;letter-spacing:.2px}
 .title{font-size:24px;font-weight:900;letter-spacing:-.5px;margin-top:2px;color:#3E5264}
 .gear{width:46px;height:46px;border-radius:16px;border:2px solid var(--blue-3);background:#fff;font-size:19px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(122,166,198,.16)}
+.topacts{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.ortbtn{display:flex;align-items:center;gap:5px;height:46px;padding:0 12px;border-radius:16px;border:2px solid #BFE6FA;background:linear-gradient(180deg,#F3FBFF,#DFF2FE);text-decoration:none;box-shadow:0 6px 14px rgba(122,166,198,.16);font-size:12.5px;font-weight:900;color:#2B78AD;letter-spacing:-.2px;white-space:nowrap}
+.ortbtn:active{transform:scale(.97)}
+.ortbtn .oi{font-size:17px;line-height:1}
+.ortcard{display:block;text-decoration:none;margin:0 0 12px;background:linear-gradient(150deg,#F2FBFF 0%,#EAF6FF 60%,#FFF7E6 100%);border:2px solid #D6EEFB;border-radius:22px;padding:13px 15px;box-shadow:0 8px 18px rgba(122,166,198,.14)}
+.ortcard:active{transform:scale(.99)}
+.ortcard .oc-top{display:flex;align-items:center;gap:8px}
+.ortcard .oc-ic{font-size:20px;line-height:1}
+.ortcard .oc-title{font-size:15px;font-weight:900;color:#2B78AD;letter-spacing:-.2px}
+.ortcard .oc-go{margin-left:auto;font-size:12px;font-weight:900;color:#2B78AD;background:#fff;border:1.5px solid #CFE8F8;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.ortcard .oc-sub{margin:6px 0 8px;font-size:12.5px;font-weight:800;color:#6E8AA0;line-height:1.4}
+.ortcard .oc-sub b{color:#2B78AD;font-weight:900}
+.ortcard .oc-bar{height:8px;border-radius:99px;background:#DDEEF9;overflow:hidden}
+.ortcard .oc-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8FD5F5,#4FB0E8);transition:width .3s ease}
 
 .hero{
   position:relative;margin-top:12px;border-radius:30px;padding:16px 16px 18px;overflow:hidden;
@@ -661,7 +675,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
         <div class="title">숙제 노트 📘</div>
         <span class="syncbadge" id="syncBadge" data-act="syncNow" data-status="syncing" role="button" tabindex="0" title="가족 노트 동기화 상태">🔄 동기화 중</span>
       </div>
-      <button class="gear" data-act="tab" data-tab="share" aria-label="설정과 공유">⚙️</button>
+      <div class="topacts">
+        <a class="ortbtn" href="./ort.html" aria-label="ORT 영상 지도 열기"><span class="oi">📚</span>ORT</a>
+        <button class="gear" data-act="tab" data-tab="share" aria-label="설정과 공유">⚙️</button>
+      </div>
     </div>
 
     <div class="hero">
@@ -697,6 +714,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
         </button>
         <div class="roomhint" id="roomHint"></div>
       </div>
+      <a class="ortcard" href="./ort.html" aria-label="ORT 영상 지도 열기">
+        <div class="oc-top">
+          <span class="oc-ic">📚</span>
+          <span class="oc-title">ORT 영상 지도</span>
+          <span class="oc-go">열기 →</span>
+        </div>
+        <p class="oc-sub">Biff·Chip·Kipper 영어책 영상 166권 · <b id="ortProg">0 / 166권</b></p>
+        <div class="oc-bar"><div class="oc-fill" id="ortFill"></div></div>
+      </a>
       <div id="todayBody"></div>
     </section>
 
@@ -3810,6 +3836,37 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
   } else {
     init();
   }
+})();
+</script>
+
+<script>
+/* ORT 영상 지도 진도 미리보기 (실패해도 숙제 앱 동작에는 영향 없음) */
+(function () {
+  var ORT_URL = 'https://family-homework-4f0ef-default-rtdb.firebaseio.com/families/torchi-family-ort.json';
+  var TOTAL = 166;
+  var prog = document.getElementById('ortProg');
+  var fill = document.getElementById('ortFill');
+  if (!prog) { return; }
+  function update() {
+    if (typeof fetch !== 'function') { return; }
+    fetch(ORT_URL, { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (d) {
+      var done = (d && d.done && typeof d.done === 'object') ? d.done : {};
+      var n = 0;
+      for (var k in done) {
+        if (done[k] && k.indexOf('anime_') !== 0) { n++; }
+      }
+      if (n > TOTAL) { n = TOTAL; }
+      prog.textContent = n + ' / ' + TOTAL + '권';
+      if (fill) { fill.style.width = Math.round((n / TOTAL) * 100) + '%'; }
+    }).catch(function () { });
+  }
+  update();
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') { update(); }
+  });
+  window.addEventListener('pageshow', update);
 })();
 </script>
 </body>
