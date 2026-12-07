@@ -507,6 +507,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
 .gcard .gicon{flex:0 0 52px;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-size:26px;background:#fff;border:2px solid #DCEEFB;box-shadow:0 6px 14px rgba(122,166,198,.14)}
 .gcard.bal .gicon{background:#FFF6FA;border-color:#FBDCEA}
 .gcard .gtxt{flex:1;min-width:0}
+.gcard .gtxt{display:flex;flex-direction:column}
+.gcard .gtitle,.gcard .gsub{display:block}
 .gcard .gtitle{font-size:15.5px;font-weight:900;color:#2B78AD;letter-spacing:-.2px}
 .gcard.bal .gtitle{color:#C0567E}
 .gcard .gsub{font-size:12px;font-weight:800;color:var(--sub);margin-top:3px;line-height:1.45}
@@ -633,7 +635,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
 .daysum .mini{flex:0 0 auto}
 
 /* 보물방 */
-.trnav{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 1px 4px;margin:0 -1px}
+.trnav{display:flex;flex-wrap:wrap;gap:6px;padding:2px 1px 4px;margin:0 -1px}
 .trbtn{flex:0 0 auto;min-height:40px;border-radius:99px;border:2px solid #E4EFF9;background:#fff;font-size:12.5px;font-weight:900;color:#7A8FA3;padding:0 12px;white-space:nowrap;letter-spacing:-.4px}
 .trbtn.on{background:linear-gradient(180deg,#EFFAFF,#DFF2FE);border-color:#A9DCF5;color:#2B78AD;box-shadow:0 5px 12px rgba(122,166,198,.16)}
 .trbtn:active{transform:scale(.97)}
@@ -2549,7 +2551,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     var html = '';
     html += '<div class="roomhead rh-' + cat + '">' +
       '<div class="rhic">' + c.emoji + '</div>' +
-      '<div class="rhmeta"><div class="rhtitle">' + c.emoji + ' ' + c.name + ' 방</div>' +
+      '<div class="rhmeta"><div class="rhtitle">' + c.name + ' 방</div>' +
       '<div class="rhsub">' + c.desc + '</div></div>' +
       '<div class="rhcnt">' + done + '/' + total + '</div>' +
       '</div>';
