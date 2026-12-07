@@ -363,6 +363,120 @@
     text-decoration: none;
     font-weight: 500;
   }
+  button.pill, button.all-listen, .extra button {
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  button.all-listen { border: 0; }
+  .extra button {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font-size: inherit;
+    color: var(--blue);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  /* ===== 인앱 영상 플레이어 (모달) ===== */
+  .player-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .player-modal.open { display: flex; }
+  .player-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 10, 9, 0.74);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  .player-sheet {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .player-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .player-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  .player-close {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .player-close:active { transform: scale(0.94); }
+  .player-frame-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  @supports not (aspect-ratio: 16 / 9) {
+    .player-frame-wrap { height: 0; padding-top: 56.25%; }
+  }
+  .player-frame-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .player-foot {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 2px 2px;
+  }
+  .player-foot a {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  body.player-open { overflow: hidden; }
   .info-panel {
     margin-top: 20px;
     background: var(--surface);
@@ -438,7 +552,7 @@
       <a class="credit" href="https://www.instagram.com/sosine._/" target="_blank" rel="noopener">정리 @sosine._</a>
     </div>
     <h1>📚 ORT 무료 영상 지도</h1>
-    <p class="sub">버튼을 누르면 유튜브 영상으로 바로 연결돼요. 본 책은 체크해 두면 다음 책부터 이어 볼 수 있어요.<br>체크한 기록은 엄마 폰과 소율이 폰에 바로 같이 저장돼요.</p>
+    <p class="sub">버튼을 누르면 이 화면에서 바로 영상이 재생돼요. 본 책은 체크해 두면 다음 책부터 이어 볼 수 있어요.<br>체크한 기록은 엄마 폰과 소율이 폰에 바로 같이 저장돼요.</p>
     <div class="progress-box">
       <div class="progress-head">
         <span>전체 진도</span>
@@ -482,8 +596,83 @@
 
 </div>
 
+<!-- ===== 페이지 안에서 재생되는 영상 플레이어 ===== -->
+<div class="player-modal" id="player-modal" aria-hidden="true">
+  <div class="player-backdrop" data-player-close></div>
+  <div class="player-sheet" role="dialog" aria-modal="true" aria-labelledby="player-title">
+    <div class="player-head">
+      <div class="player-title" id="player-title">ORT 영상</div>
+      <button type="button" class="player-close" id="player-close" data-player-close aria-label="영상 닫기">✕</button>
+    </div>
+    <div class="player-frame-wrap">
+      <iframe id="player-frame" title="ORT 영상 플레이어" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="player-foot">
+      <a id="player-open" href="https://www.youtube.com/" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
+    </div>
+  </div>
+</div>
+
 <script>
 const YT = id => `https://www.youtube.com/watch?v=${id}`;
+const EMBED = id => `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&autoplay=1`;
+
+/* ================= 인앱 영상 플레이어 ================= */
+let playerReturnFocus = null;
+
+function openPlayer(id, title) {
+  if (!id) return;
+  const modal = document.getElementById('player-modal');
+  const frame = document.getElementById('player-frame');
+  const titleEl = document.getElementById('player-title');
+  const openLink = document.getElementById('player-open');
+  if (!modal || !frame) { window.open(YT(id), '_blank', 'noopener'); return; }
+
+  playerReturnFocus = document.activeElement;
+  if (titleEl) titleEl.textContent = title || 'ORT 영상';
+  if (openLink) openLink.href = YT(id);
+
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('player-open');
+
+  /* 모달이 화면에 붙은 뒤에 임베드를 넣어야 모바일에서 바로 재생된다 */
+  frame.setAttribute('src', EMBED(id));
+
+  const closeBtn = document.getElementById('player-close');
+  if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) { } }
+}
+
+function closePlayer() {
+  const modal = document.getElementById('player-modal');
+  const frame = document.getElementById('player-frame');
+  if (!modal) return;
+  /* iframe을 빈 화면으로 돌려 영상과 소리를 즉시 끊는다 */
+  if (frame) frame.setAttribute('src', 'about:blank');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('player-open');
+  if (playerReturnFocus && typeof playerReturnFocus.focus === 'function') {
+    try { playerReturnFocus.focus({ preventScroll: true }); } catch (e) { }
+  }
+  playerReturnFocus = null;
+}
+
+/* 화면이 다시 그려져도 계속 동작하도록 클릭을 문서에서 받는다 */
+document.addEventListener('click', function (e) {
+  const target = e.target;
+  if (!target || typeof target.closest !== 'function') return;
+  const closer = target.closest('[data-player-close]');
+  if (closer) { e.preventDefault(); closePlayer(); return; }
+  const trigger = target.closest('[data-yt]');
+  if (!trigger) return;
+  e.preventDefault();
+  openPlayer(trigger.getAttribute('data-yt'), trigger.getAttribute('data-title') || '');
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closePlayer();
+});
 const STAGES = [
   {
     id: 's1', name: 'Stage 1', count: 48,
@@ -1016,7 +1205,7 @@ function updateStats() {
   const nc = document.getElementById('next-card');
   if (nextBook) {
     const btns = nextBook.book[1].map(([lbl, id], idx) =>
-      `<a class="pill ${idx===0?'primary':'secondary'}" href="${YT(id)}" target="_blank" rel="noopener">${esc(lbl)}</a>`
+      `<button type="button" class="pill ${idx===0?'primary':'secondary'}" data-yt="${esc(id)}" data-title="${esc(nextBook.book[0])} · ${esc(lbl)}">▶ ${esc(lbl)}</button>`
     ).join('');
     nc.innerHTML = `
       <div>
@@ -1044,11 +1233,12 @@ function renderContent() {
         if (done) sDone++;
         if (unseenOnly && done) return;
         if (q && !b[0].toLowerCase().includes(q)) return;
+        const bookName = esc(b[0]);
         const mainBtns = b[1].map(([lbl, id], idx) =>
-          `<a class="pill ${idx===0?'primary':'secondary'}" href="${YT(id)}" target="_blank" rel="noopener">▶ ${esc(lbl)}</a>`
+          `<button type="button" class="pill ${idx===0?'primary':'secondary'}" data-yt="${esc(id)}" data-title="${bookName} · ${esc(lbl)}">▶ ${esc(lbl)}</button>`
         ).join('');
         const extraLinks = b[2].length
-          ? `<div class="extra"><span>더 보기:</span>${b[2].map(([lbl, id]) => `<a href="${YT(id)}" target="_blank" rel="noopener">${esc(lbl)}</a>`).join('<span>·</span>')}</div>`
+          ? `<div class="extra"><span>더 보기:</span>${b[2].map(([lbl, id]) => `<button type="button" data-yt="${esc(id)}" data-title="${bookName} · ${esc(lbl)}">${esc(lbl)}</button>`).join('<span>·</span>')}</div>`
           : '';
         cards.push(`
           <div class="book ${done?'done':''}" data-sid="${s.id}" data-idx="${i}">
@@ -1064,7 +1254,7 @@ function renderContent() {
           </div>`);
       });
       if (cards.length === 0 && (q || unseenOnly)) continue;
-      const allBtn = s.all ? `<a class="all-listen" href="${YT(s.all)}" target="_blank" rel="noopener">🎧 영국아빠 전권 몰아듣기</a>` : '';
+      const allBtn = s.all ? `<button type="button" class="all-listen" data-yt="${esc(s.all)}" data-title="${esc(s.name)} · 영국아빠 전권 몰아듣기">🎧 영국아빠 전권 몰아듣기</button>` : '';
       html += `
         <section class="stage-sec">
           <div class="stage-head">
@@ -1094,7 +1284,7 @@ function renderContent() {
               <div class="book-name">${esc(title)}</div>
             </div>
           </div>
-          <div class="links"><a class="pill primary" href="${YT(id)}" target="_blank" rel="noopener">▶ 영상 보기</a></div>
+          <div class="links"><button type="button" class="pill primary" data-yt="${esc(id)}" data-title="The Magic Key · ${esc(title)}">▶ 영상 보기</button></div>
         </div>`);
     });
     if (aCards.length > 0) {
