@@ -973,7 +973,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
   var CATS = {
     homework: { key: 'homework', name: '숙제', emoji: '📝', ph: '예) 수학 익힘 12쪽', desc: '학교 숙제와 준비물을 모아 두는 방' },
     reading: { key: 'reading', name: '독서', emoji: '📖', ph: '예) 독서록 한 장 쓰기', desc: '책을 읽고 독서록을 쓰는 방' },
-    english: { key: 'english', name: '영어책', emoji: '🔤', ph: '예) 리딩 22~24쪽 읽기', desc: '리딩·리틀테일즈·ORT 영어책을 하는 방' },
+    english: { key: 'english', name: '영어책', emoji: '🔤', ph: '예) ORT 3권 읽기', desc: '영어·ORT·파닉스 영어책을 하는 방' },
     exercise: { key: 'exercise', name: '운동', emoji: '⚽', ph: '예) 줄넘기 100개', desc: '몸을 움직이고 운동하는 방' }
   };
   var ROOM_KEYS = ['homework', 'reading', 'english', 'exercise'];
@@ -985,16 +985,23 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     exercise: { x: 26, y: 80 },
     treasure: { x: 71, y: 81 }
   };
+  /* 리딩·리틀테일즈는 숙제 방으로 (2026-12-07 사용자 지시 "리딩이랑 리틀테일즈는 숙제로") */
+  function isHomeworkReading(t) {
+    return /(리딩|리틀\s*테일즈)/i.test(String(t == null ? '' : t));
+  }
   /* category 속성이 없는 예전 항목은 제목으로 방을 알아낸다 */
   function guessCat(text) {
     var t = String(text == null ? '' : text);
-    if (/(리딩|리틀\s*테일즈|리틀테일즈|영어|ort|파닉스|알파벳|단어)/i.test(t)) { return 'english'; }
+    if (isHomeworkReading(t)) { return 'homework'; }
+    if (/(영어|ort|파닉스|알파벳|단어)/i.test(t)) { return 'english'; }
     if (/(독서|책\s*읽|책읽|읽기|동화|전집|독후)/.test(t)) { return 'reading'; }
     if (/(운동|태권도|수영|줄넘기|줄넘|체조|산책|달리기|축구|농구|자전거|스트레칭|푸시업|윗몸|점프)/.test(t)) { return 'exercise'; }
     return 'homework';
   }
   function itemCat(it) {
     if (!it) { return 'homework'; }
+    /* 예전에 영어책 방으로 저장된 리딩·리틀테일즈도 숙제 방에서 보여 준다 */
+    if (isHomeworkReading(it.text)) { return 'homework'; }
     if (it.cat && CATS[it.cat]) { return it.cat; }
     return guessCat(it.text);
   }
