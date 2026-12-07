@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ORT(Oxford Reading Tree) 1~9단계 166권과 매직키 애니메이션 26편 무료 유튜브 영상 지도. 본 책을 체크하며 이어 보기.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ORT 영상지도">
+<meta name="application-name" content="ORT 영상지도">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="apple-touch-icon" sizes="180x180" href="ort-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="ort-icon-512.png">
+<link rel="icon" type="image/png" sizes="180x180" href="ort-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF7F2'/%3E%3Cpath d='M50 30C42 25 32 24 26 25v49c6-1 16 0 24 5 8-5 18-6 24-5V25c-6-1-16 0-24 5z' fill='none' stroke='%23D95D39' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M50 30v49' stroke='%23D95D39' stroke-width='4'/%3E%3C/svg%3E">
+<title>ORT 무료 영상 지도</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F2ECE1;
+    --text: #221F1B;
+    --muted: #6F675C;
+    --border: #E6DDD0;
+    --accent: #D95D39;
+    --accent-soft: #FCECE6;
+    --green: #2E7D5B;
+    --green-soft: #E5F3EC;
+    --blue: #2F6FED;
+    --blue-soft: #EAF1FF;
+    --shadow: 0 2px 10px rgba(34, 31, 27, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513;
+      --surface: #211F1C;
+      --surface-2: #2B2824;
+      --text: #F4EFE6;
+      --muted: #A69D90;
+      --border: #38332D;
+      --accent: #F07B56;
+      --accent-soft: #3A251F;
+      --green: #58B88D;
+      --green-soft: #1E3329;
+      --blue: #6BA0FF;
+      --blue-soft: #1F2B3E;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+  body {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+  }
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .credit {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  h1 {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 24px;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .progress-box {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    transition: width 0.25s ease;
+    border-radius: 999px;
+  }
+  .next-card {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(217, 93, 57, 0.25);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .next-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .next-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .next-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    padding: 8px 0 10px;
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .filter-btn {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .filter-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .stage-sec {
+    margin-top: 14px;
+  }
+  .stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 0 2px;
+  }
+  .stage-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 20px;
+    margin: 0;
+  }
+  .stage-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 2px 0 0;
+  }
+  .all-listen {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .book-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 680px) {
+    .book-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .book {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .book.done {
+    background: var(--surface-2);
+    opacity: 0.78;
+  }
+  .book-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .chk {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    margin-top: 1px;
+    color: transparent;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .book.done .chk {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .book-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .book-num {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .book-name {
+    font-size: 15px;
+    font-weight: 700;
+    word-break: break-word;
+  }
+  .book.done .book-name {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .pill.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .pill.secondary {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: transparent;
+  }
+  .extra {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    align-items: center;
+  }
+  .extra a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .info-panel {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .info-panel summary {
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .ch-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .ch-item:last-child { border-bottom: none; }
+  .ch-item a { font-weight: 700; color: var(--blue); text-decoration: none; }
+  .reset-wrap {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .reset-confirm {
+    display: none;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .reset-confirm.show { display: flex; }
+  .empty {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <span class="badge">Oxford Reading Tree · 166권 + 애니 26편</span>
+      <a class="credit" href="https://www.instagram.com/sosine._/" target="_blank" rel="noopener">정리 @sosine._</a>
+    </div>
+    <h1>📚 ORT 무료 영상 지도</h1>
+    <p class="sub">버튼을 누르면 유튜브 영상으로 바로 연결돼요. 본 책은 체크해 두면 다음 책부터 이어 볼 수 있어요.</p>
+    <div class="progress-box">
+      <div class="progress-head">
+        <span>전체 진도</span>
+        <span id="total-stat">0 / 166권 (0%)</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="total-fill"></div></div>
+    </div>
+    <div class="next-card" id="next-card"></div>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <input type="search" id="search" class="search-input" placeholder="책 제목 검색 (예: Floppy, Magic Key)">
+      <button type="button" id="unseen-btn" class="filter-btn">안 본 책만</button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+
+  <div id="content"></div>
+
+  <details class="info-panel">
+    <summary>📺 채널별 특징 & Oxford Owl 공식 e북</summary>
+    <div style="margin-top:10px">
+      <div class="ch-item"><a href="https://www.youtube.com/channel/UCJv5czCJiJTSr4unaY2NkSQ" target="_blank" rel="noopener">Clematis International School &amp; Kinder - Gifu</a> · Stage 1~4<br>실물 책을 한 장씩 넘기며 선생님이 직접 읽어 줌 (실물책 읽기 연습용)</div>
+      <div class="ch-item"><a href="https://www.youtube.com/channel/UC8I6DSZkldUBSlBnV77Baaw" target="_blank" rel="noopener">Library At Home</a> · Stage 1~3<br>책 그림 화면 + 읽어주는 목소리 (1~3단계 최다 약 120편)</div>
+      <div class="ch-item"><a href="https://www.youtube.com/channel/UCNn5PrJxonly1Xe0ImSxvtA" target="_blank" rel="noopener">MKI Kids Vids</a> · Stage 2~9<br>책 스캔본 (높은 단계 대표 이야기)</div>
+      <div class="ch-item"><a href="https://www.youtube.com/channel/UCi6gZ86jRCHLOvK2_lhkDtQ" target="_blank" rel="noopener">영국아빠 (Englishpapa)</a> · Stage 1~9<br>영국 원어민 아빠, 한 단계 전권 몰아듣기 (흘려듣기용)</div>
+      <div class="ch-item"><a href="https://www.oxfordowl.co.uk/for-home/library-page/" target="_blank" rel="noopener">Oxford Owl (공식 무료 e북)</a> · 전 단계<br>출판사 공식 무료 e북 서재 (무료 회원가입 필요)</div>
+      <div class="ch-item">더 보기 채널:
+        <a href="https://www.youtube.com/channel/UC3UaaddBNCBV-nyrYnVuEjA" target="_blank" rel="noopener">Harper Sharing</a> ·
+        <a href="https://www.youtube.com/channel/UC7-wB3mKZxCLUzE0UTlAMgw" target="_blank" rel="noopener">Arsal Reading Club</a> ·
+        <a href="https://www.youtube.com/channel/UC9PSpa3d_yYts6seoHoaIGQ" target="_blank" rel="noopener">Fun Reading</a> ·
+        <a href="https://www.youtube.com/channel/UCyLBPOYvBt0RYhwVkMmxQGw" target="_blank" rel="noopener">책벌레, 책볼래?!</a> ·
+        <a href="https://www.youtube.com/channel/UCDIWkK1jv9S3z9YExhxQhFw" target="_blank" rel="noopener">영문따</a> ·
+        <a href="https://www.youtube.com/channel/UCUUKAan3gYRusEhH5Bf5QIg" target="_blank" rel="noopener">Mrs Phonics</a> ·
+        <a href="https://www.youtube.com/channel/UCjULAD0GW4beC53lKe-XgNQ" target="_blank" rel="noopener">Henry Show</a> ·
+        <a href="https://www.youtube.com/channel/UCflZadVZG1v4edvx-w7IoVw" target="_blank" rel="noopener">The English District</a>
+      </div>
+    </div>
+  </details>
+
+  <div class="reset-wrap">
+    <button type="button" class="reset-btn" id="reset-ask">체크 기록 초기화</button>
+    <div class="reset-confirm" id="reset-confirm">
+      <span>모든 체크를 지울까요?</span>
+      <button type="button" class="reset-btn" id="reset-yes" style="color:var(--accent);border-color:var(--accent)">지우기</button>
+      <button type="button" class="reset-btn" id="reset-no">취소</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const YT = id => `https://www.youtube.com/watch?v=${id}`;
+const STAGES = [
+  {
+    id: 's1', name: 'Stage 1', count: 48,
+    desc: '한 쪽에 한 문장, 그림만 봐도 이야기를 따라갈 수 있어요',
+    all: 'hcBVWJ3kiPg',
+    books: [
+      ['Hide and Seek', [['실물책','P0d1gVEoeYk'],['그림 읽어주기','6n42n5Rja8s']], [['Harper Sharing','Dxu5j0Z9vKA']]],
+      ['Reds and Blues', [['실물책','SAudqPRrAMw'],['그림 읽어주기','0fG6-YVSp5k']], [['Harper Sharing','-O8QoQKcy4Y'],['Henry Show','jPnbV6-oTIg']]],
+      ['Big Feet', [['실물책','9MYTZBB9iLs'],['그림 읽어주기','DzuE-hDcDl8']], [['Arsal Reading Club','jnNCFrxPODE'],['Mrs Phonics','uJAbez0leww']]],
+      ['Look at Me', [['실물책','DkX_vyaqigM'],['그림 읽어주기','J1YVtiQTnlk']], []],
+      ['Go Away Floppy', [['실물책','h7wVxU3_QPM'],['그림 읽어주기','IEn6zD0re_U']], [['Harper Sharing','9aHLrj7Rvrw']]],
+      ["Kipper's Diary", [['실물책','nfTeXj_rirA'],['그림 읽어주기','0JOzJw2Mr7U']], []],
+      ['What Dogs Like', [['실물책','RHdgx-EPJxQ'],['그림 읽어주기','RDY5ZZIMuxE']], [['Harper Sharing','XCUpf8b_8Vc'],['Arsal Reading Club','1dN-7H4eBHs'],['Mrs Phonics','frmn6g5uXb4']]],
+      ['Go Away Cat', [['실물책','0IA9UAWnN6A'],['그림 읽어주기','WezEoMhjmfI']], [['Arsal Reading Club','q9Dtp9AN18Y'],['Mrs Phonics','-EjIwO4I_ts']]],
+      ['Go on, Mum', [['실물책','JQSKUXFKbvA'],['그림 읽어주기','ONeIcuYAJ2c']], [['Arsal Reading Club','emTCJR0ajTY']]],
+      ['Look After Me', [['실물책','3Xa-6cXr3q0'],['그림 읽어주기','sQlMUHs1yJA']], [['Harper Sharing','Im3giRIujf4'],['Arsal Reading Club','ZAqvr6dqwis'],['Mrs Phonics','n-vv8Sa0PKg']]],
+      ['Presents for Dad', [['실물책','NcoUo-hXz2w'],['그림 읽어주기','yy7qjNdBygo']], [['Harper Sharing','s67jjTHl4BA'],['Henry Show','oQ-qgXDzzlI']]],
+      ['Top Dog', [['실물책','DJBn67T0V2k'],['그림 읽어주기','eWeKhZtmiVo']], [['Mrs Phonics','wASAW1b0InA']]],
+      ["Floppy's Bone", [['실물책','fXrOJ3wk4ig'],['그림 읽어주기','P4WUMM7CLvU']], [['Harper Sharing','Gqez4y6ufQ4'],['Arsal Reading Club','ZnIALbwpvow'],['Mrs Phonics','RRi5Mm4DePk']]],
+      ['Hook a Duck', [['실물책','hrezWYQ9PjI'],['그림 읽어주기','Nks1yyq2r2k']], [['Harper Sharing','wwfieMjPi-8'],['Arsal Reading Club','qxqbWqeW-y8'],['Henry Show','xALSG_WbXqU']]],
+      ["Chip's Robot", [['실물책','0xzmNajMEMY'],['그림 읽어주기','9c89ySMdaIs']], [['Harper Sharing','QD0d52wy9bE'],['Mrs Phonics','eoNKJ96sAvs']]],
+      ['The Sandcastle', [['실물책','X5KuFF3TAGc'],['그림 읽어주기','8HTVGdF1F1Q']], [['Harper Sharing','xNmb_yMQSFQ'],['Mrs Phonics','su16MGvyweg']]],
+      ['The Box of Treasure', [['실물책','j0_X_QVd5kM'],['그림 읽어주기','o7fC3GpiGxA']], [['Harper Sharing','5AXXAcDGWwU'],['Arsal Reading Club','7dqdyYPHfW8'],['Henry Show','xXaJMcg-hOA']]],
+      ['One Wheel', [['실물책','dMg_kMtLIrg'],['그림 읽어주기','bYvvfGhqibE']], [['Mrs Phonics','Sl4BbnfUCZc']]],
+      ['Can you see me', [['그림 읽어주기','lgV6mD2ZNVo']], [['Harper Sharing','Hh7tVvZZc_E'],['Henry Show','PzuZnjrJ98Q']]],
+      ['Good Dog', [['그림 읽어주기','fCEMsTikRuI']], []],
+      ['The Ice Cream', [['그림 읽어주기','7eX9ZvL_YF0']], [['Harper Sharing','xWtNr3NewT0'],['Mrs Phonics','r9Aj7XlgGqs']]],
+      ['The Mud Pie', [['그림 읽어주기','HhpzmQrF0KM']], [['Harper Sharing','Ae_Q3ErR-0M'],['Arsal Reading Club','FFmRa_BSfg8']]],
+      ['See Me Skip', [['그림 읽어주기','OSkJ2Tx7yXk']], [['Harper Sharing','J9G7N3r1gLQ'],['Arsal Reading Club','bF8TKwxr8jA'],['Henry Show','awyfTT2IYCQ'],['Mrs Phonics','lF7QeV0mnR0']]],
+      ['What a Din!', [['그림 읽어주기','tk5NLj375aI']], []],
+      ['At the Park', [['그림 읽어주기','KC8IAnZ16L0']], [['Harper Sharing','E5koE4Tldsk'],['Arsal Reading Club','g3v_o7iW0WE'],['Henry Show','I1wu3UVgXBo'],['Mrs Phonics','PHlN4etUPvA']]],
+      ['Fancy Dress', [['그림 읽어주기','sXKryhLq3Mk']], [['Harper Sharing','q5ad-N5ZhQ0'],['Arsal Reading Club','Q1MAqUmMDvM']]],
+      ['Good Old Mum', [['그림 읽어주기','KhX2585jVyU']], [['Harper Sharing','5Ff4Ct6UiLs']]],
+      ['The Headache', [['그림 읽어주기','U8Sno9PBofU']], [['Harper Sharing','j7ZEKCykftw'],['Arsal Reading Club','M6qhukTHUkY'],['Mrs Phonics','LFW6PYZKK2Q']]],
+      ['The Pet Shop', [['그림 읽어주기','UQN1894uRm4']], [['Harper Sharing','aFZT61uW6CY'],['Arsal Reading Club','jsILW9N5dHY']]],
+      ['Push!', [['그림 읽어주기','qUhvFACrEjI']], [['Mrs Phonics','t55_7el9Avc']]],
+      ['What a Mess!', [['그림 읽어주기','OF4X9MBSAHw']], [['Harper Sharing','ZVrL9Yb-3k4'],['Arsal Reading Club','bQCusMqpYTk']]],
+      ['Who did that?', [['그림 읽어주기','Q2eJMJKRi8o']], []],
+      ['Goal!', [['그림 읽어주기','XDFShUfjgyc']], [['Mrs Phonics','xok9BWN0JpE']]],
+      ['The Journey', [['그림 읽어주기','IXIrpdXc2Jw']], [['Harper Sharing','xwUujGnezuY'],['Arsal Reading Club','8MaPXu3IgUI'],['Mrs Phonics','jdnKH1g0ONA']]],
+      ['Making Faces', [['그림 읽어주기','J-S2LVz4b5o']], [['Harper Sharing','fnpw635gkTg'],['Henry Show','QiIdtuoaikM'],['Mrs Phonics','H_P09CQFdHw']]],
+      ['Shopping', [['그림 읽어주기','tQ5auYdtdoY']], [['Arsal Reading Club','UD2J9Ud_yXM'],['Mrs Phonics','cFMOPLMJvKU']]],
+      ['Hop! Hop! Pop!', [['그림 읽어주기','NWxfQsRvv5o']], [['Mrs Phonics','dNdMjlDghl8']]],
+      ['Catkin the Kitten', [['그림 읽어주기','JFhCglai6Bo']], [['Henry Show','qe4FdcroyVc']]],
+      ['In the Trolley', [['그림 읽어주기','-B-xd9MLUFI']], []],
+      ['The Picture Book Man', [['그림 읽어주기','nBnvUKch-yk']], [['Henry Show','yoavImTAq6g']]],
+      ['The Caterpillar', [['그림 읽어주기','8FCqE26-E0c']], []],
+      ['The Enormous Crab', [['그림 읽어주기','DP8x2C2WlT4']], []],
+      ['The Trampoline', [['그림 읽어주기','IEwCRgJWFIA']], []],
+      ['In the Tent', [['그림 읽어주기','7LOypkWE1Dc']], [['Henry Show','jkdZZA2Ze9s'],['Mrs Phonics','Fxjdf7gizUw']]],
+      ['The Bag in the Bin', [['그림 읽어주기','HNyu9a6SNo4']], [['Mrs Phonics','yXiYKIxIX_U']]],
+      ['Stuck!', [['그림 읽어주기','h0cyr8KbhK0']], [['Arsal Reading Club','BsKltNiYzjg'],['Mrs Phonics','8TR5Dxn_NkQ']]],
+      ['The Big Red Bus', [['그림 읽어주기','hgZnrvuWkHc']], [['Henry Show','dR7lWjH0jZo']]],
+      ['The Sock', [['그림 읽어주기','5s29kd1lM2w']], []]
+    ]
+  },
+  {
+    id: 's2', name: 'Stage 2', count: 48,
+    desc: '짧은 문장 몇 개로 이야기가 이어져요',
+    all: 'Z89RuS3wyBs',
+    books: [
+      ['A New Dog', [['실물책','5vTrLM4WORs'],['그림 읽어주기','COW0w_Xa3v8'],['책 스캔','a4F6UyoNnto']], [['Mrs Phonics','QzmAGDXm_EQ']]],
+      ['What a Bad Dog!', [['실물책','yTWGLQ4mKA0'],['그림 읽어주기','JXy7K-2Px3M'],['책 스캔','XuzP-zZqUZA']], [['Harper Sharing','-dUNfqu6oA4'],['Mrs Phonics','tktsBMY5HII']]],
+      ['The Go-Kart', [['실물책','v69iLpl853I'],['그림 읽어주기','4gT8swU_TcA'],['책 스캔','g2IqkY99yew']], [['Harper Sharing','1255dwv-G9E'],['Arsal Reading Club','1Wr5sj8MVvI'],['책벌레, 책볼래?!','UetAOP5FMeA'],['영문따','cwPbccJQ-Nk'],['Henry Show','6jH0VPp815c'],['Mrs Phonics','X65122YTZWQ']]],
+      ["The Toys' Party", [['실물책','7EZq_1jaujo'],['그림 읽어주기','k_49k9S8vhw'],['책 스캔','8KyIbKZhyMo']], [['Harper Sharing','gS6QmpIc_7c'],['Arsal Reading Club','FFgz18ODmrk'],['Mrs Phonics','pFQvagjK9Hw']]],
+      ['New Trainers', [['실물책','YSA9lCcZhxg'],['그림 읽어주기','JdfcYVnPNQc'],['책 스캔','IpWKXMZHXOY']], [['Harper Sharing','l3IexlsN3wI'],['Arsal Reading Club','ggec-LbBXEc'],['Mrs Phonics','ctktJH9gkg8']]],
+      ['The Dream', [['실물책','pz_B-NTl07A'],['그림 읽어주기','gZ07ttopyG4'],['책 스캔','p0P5rMdpksg']], [['Arsal Reading Club','y8wS1dXqus8']]],
+      ["Floppy's Bath", [['실물책','e7n3jfWkcMk'],['그림 읽어주기','saTKYzk2wj0']], [['Harper Sharing','1TybwT8PbEc'],['Arsal Reading Club','ez8cX29H7rA']]],
+      ['The Water Fight', [['실물책','NxK00m_YooU'],['그림 읽어주기','MLDj_v98FoE']], [['Harper Sharing','lxjEGuHPUmQ'],['Mrs Phonics','i7GrglI8xts']]],
+      ['Kipper’s Balloon', [['실물책','m6xcPKNMx_E'],['그림 읽어주기','DRQlXAljVm4']], [['Harper Sharing','q99j2pSN7PM'],['Arsal Reading Club','AT95zGR_1ok']]],
+      ['Spots!', [['실물책','kwTLmhkoAx0'],['그림 읽어주기','t4Fy4WkRkeY']], [['Arsal Reading Club','cBdrNWPd4IM']]],
+      ['The Baby-Sitter', [['실물책','zUdMvEDR7VI'],['그림 읽어주기','cnxHuumR08A']], [['Harper Sharing','ZgPOuNNgvgU'],['Arsal Reading Club','vYshXEsk6Iw']]],
+      ['Kipper’s Birthday', [['실물책','F3v5jV4Bn6g'],['그림 읽어주기','_OcmZwkfxwc']], [['Harper Sharing','fexX12xm20A']]],
+      ['Kipper’s Laces', [['실물책','JFiuxQsXLo4'],['그림 읽어주기','qB1JfBWthu8']], [['Harper Sharing','WygzXIwLrIQ'],['Arsal Reading Club','D8IiRAxVLWg'],['영문따','asgwGoTaJQ4'],['Henry Show','l9pvAD67_fk']]],
+      ['The Wobbly Tooth', [['실물책','Z3eGIKLXQaA'],['그림 읽어주기','JhC9y1S7nJo']], [['Harper Sharing','Gx_m8OP9EEo'],['Arsal Reading Club','iyni_UzZKC0'],['영문따','JMhILUsW_zM'],['Mrs Phonics','7WHZoypuQF8']]],
+      ['The Foggy Day', [['실물책','qdTr8Kg9IcE'],['그림 읽어주기','DBTfrU3-cJM']], [['Harper Sharing','enp20c6BQaY'],['Arsal Reading Club','Yorzz0uH7RI'],['영문따','Tf2YEyYEonM'],['Mrs Phonics','hry3OpP5mlo']]],
+      ['Biff’s Aeroplane', [['실물책','tI4iWFXDZVo'],['그림 읽어주기','T9ebc5gygyo']], [['Harper Sharing','aHoWrw4ijNQ'],['Arsal Reading Club','dkEXRE4r65w'],['영문따','N14SBXsYNX8']]],
+      ['Floppy the Hero', [['실물책','b7gUDscyoFQ'],['그림 읽어주기','XaFmIF5shEU']], [['Harper Sharing','mleb29zxJiM'],['영문따','0_B5-0ZDY7s'],['Mrs Phonics','aTZfbrjqi50']]],
+      ['The Chase', [['실물책','YEa5GK5ct34'],['그림 읽어주기','cFS6LxIQuj4']], [['Arsal Reading Club','RGsyAUr64BI'],['영문따','jNNz7pOx_QE'],['Mrs Phonics','Vcc4-8zcFuM']]],
+      ['The Hole in the Sand', [['그림 읽어주기','oc4wx6mD4ME']], [['Mrs Phonics','Rcc68nVx1Hw']]],
+      ['In a Bit', [['그림 읽어주기','C4hQc36Dc7k']], [['Mrs Phonics','ciYdnSjziGs']]],
+      ['Poor Floppy', [['그림 읽어주기','sKQIKbLbTrs']], [['Harper Sharing','QyZIYJORIxs'],['Mrs Phonics','DzLKWXt6lYM']]],
+      ['A Present for Mum', [['그림 읽어주기','NKFcG5ykqe0']], [['Harper Sharing','GHVtzDcnxYQ'],['Henry Show','x2PgQfKTieM']]],
+      ['Put it Back', [['그림 읽어주기','9pKBHNXczDE']], [['Harper Sharing','XtQp3bULtzU'],['Arsal Reading Club','gNnhVa7dHwU']]],
+      ['The Big Egg', [['그림 읽어주기','YLMwMcs7W-U']], [['Harper Sharing','Bn3itT0xjiY'],['Arsal Reading Club','sTMu6iwe2lw'],['Mrs Phonics','7coM7KwzRE8']]],
+      ['Hey Presto!', [['그림 읽어주기','obUo2Fw5kw0']], [['Harper Sharing','wJT7-sSZZIM'],['Arsal Reading Club','OFpnt4QW-GI'],['Mrs Phonics','OCmyCALAAus']]],
+      ['Monkey Tricks', [['그림 읽어주기','9aAzwdTnv3Y']], [['Harper Sharing','j6iiBJoubGw'],['Arsal Reading Club','9nzCQnkzuNQ'],['Mrs Phonics','bP61endmDwA']]],
+      ['Creepy-crawly!', [['그림 읽어주기','yvOLYknRvPs']], [['Harper Sharing','T0hfwgnEPMA'],['Arsal Reading Club','8Aw_83n0PWc']]],
+      ['Naughty Children', [['그림 읽어주기','AqEvD4mpxhE']], [['Harper Sharing','5Yhu6acIxJQ'],['Arsal Reading Club','lAYvOqQrMFk'],['Mrs Phonics','ScEyKEP6YjI']]],
+      ['A Sinking Feeling', [['그림 읽어주기','v2VZdQiXas0']], [['Harper Sharing','D-CEAs3EWt4'],['Mrs Phonics','UzwKc2fjqek']]],
+      ['It’s the Weather', [['그림 읽어주기','zhAO7-IqJZM']], [['Harper Sharing','Kh58PL6IglM'],['Arsal Reading Club','DMYHqmDLrI4'],['Mrs Phonics','O7cyWcnGC4I']]],
+      ['The Little Dragon', [['그림 읽어주기','lewP-gOJ5e4']], [['Harper Sharing','a86WL6q17dk'],['Arsal Reading Club','gd_9QqQxE7c'],['Mrs Phonics','8orFDY0Klqc']]],
+      ['New Trees', [['그림 읽어주기','QIiR2zSogOU']], []],
+      ['The Band', [['그림 읽어주기','wnHvYACDUFQ']], [['Arsal Reading Club','Mlc2mz1JxxM'],['Mrs Phonics','Fim7MTaqr1E']]],
+      ['The Lost Puppy', [['그림 읽어주기','tilVYUqBmcs']], [['Harper Sharing','J7-bnYzFNvo'],['Arsal Reading Club','NL332u1EMuU']]],
+      ['Up and Down', [['그림 읽어주기','ztFOItNS40Q']], [['Harper Sharing','t-QQZvNQENk'],['Arsal Reading Club','y4BYWVfZ8Gs']]],
+      ['What Is It?', [['그림 읽어주기','NVLG_ed5bJg']], []],
+      ['The Gulls’ Picnic', [['그림 읽어주기','FGWRW-cIVII']], [['Arsal Reading Club','PHyzA_UzRDs'],['영문따','VoqLvewXFLQ'],['Mrs Phonics','fBmiodMWIHY']]],
+      ['Fire!', [['그림 읽어주기','67P1n1mE238']], [['영문따','GfHfhbbSwyw'],['Mrs Phonics','AWrK6qEG9Sk']]],
+      ['Out!', [['그림 읽어주기','yqmdXUo6ySc']], [['영문따','sZyxlRII3dM'],['Mrs Phonics','u2ksJ8TKF38']]],
+      ['Red Noses', [['그림 읽어주기','hcz7BSU1uoE']], [['영문따','Rmwb-WEmfy4']]],
+      ['The Ball Pit', [['그림 읽어주기','S5YPBR2q3x4']], [['영문따','u8Up1DE5mbo']]],
+      ['The Odd Egg', [['그림 읽어주기','sdXZgalJZGQ']], [['영문따','NkBZt6cllXI']]],
+      ['A Big Bunch of Flowers', [['그림 읽어주기','uBd4vTkr2Q8']], [['영문따','1pY7MbgQW88'],['Mrs Phonics','s04Ff_ySswY']]],
+      ['Got a Job?', [['그림 읽어주기','PYiCy8bVLcM']], [['영문따','rRpNfoNiAN0'],['Mrs Phonics','QX2ZyiguIqk']]],
+      ['Catch It!', [['그림 읽어주기','4nMg0u3LF5c']], [['영문따','J14fZ2c4kg4'],['Mrs Phonics','cOmSE23w5P8']]],
+      ['Gorilla on the Run!', [['그림 읽어주기','DBDyfkAZuXQ']], []],
+      ['The New Gingerbread Man', [['그림 읽어주기','gLSaItx62CU']], [['영문따','i_pRTuk3PnE'],['Henry Show','r_h3SwygMeg']]],
+      ['Hiccups', [['그림 읽어주기','7dnMdgrFALc']], [['Arsal Reading Club','AnMgPuuEdJc'],['영문따','GKI0wtY0eac']]]
+    ]
+  },
+  {
+    id: 's3', name: 'Stage 3', count: 24,
+    desc: 'Biff, Chip, Kipper 가족의 일상 이야기가 본격적으로 펼쳐져요',
+    all: 'jj35MYdpsds',
+    books: [
+      ['The Egg Hunt', [['실물책','jHyWDMjmCYU'],['그림 읽어주기','oHSg43Jvhpk'],['책 스캔','zP2JQT3k1Zw']], [['Harper Sharing','txYvFSzWxsI'],['Arsal Reading Club','DBfakfwoVw8'],['영문따','EHbbgV2NVnE'],['Mrs Phonics','PRmpRDQfJk4']]],
+      ['The Rope Swing', [['실물책','Bs2HJW2eSl8'],['그림 읽어주기','D8dfPRkHfB0'],['책 스캔','UEq-ydqnZtU']], [['Harper Sharing','hS0bA5Fawhk'],['Arsal Reading Club','ntbkZTLBbcc'],['영문따','wus8WSzkcwo'],['Mrs Phonics','EbLLMN7lVGE']]],
+      ['Nobody Wanted to Play', [['실물책','YsUXzUEpECU'],['그림 읽어주기','DfLGzYSBZdE'],['책 스캔','abxS8shFvWc']], [['Harper Sharing','BOCNy0UJLHY'],['Arsal Reading Club','4aZB_WUjXMA'],['영문따','b_NbfSlwBKY'],['Mrs Phonics','Ped1BXxcOP8']]],
+      ['By The Stream', [['실물책','IAAbws4Eevo'],['그림 읽어주기','rtGDDz62CHM'],['책 스캔','Os6pOrAjowI']], [['Harper Sharing','sPQ5qeCYnUU']]],
+      ['On The Sand', [['실물책','rb2cMrWVkf0'],['그림 읽어주기','DbZItnbkubQ'],['책 스캔','zY_PavHdJDE']], [['Harper Sharing','TlPHuIYcJ3s'],['Arsal Reading Club','QUrDqJRqsBQ'],['영문따','-cTl6tHST3E']]],
+      ['A Cat in the Tree', [['실물책','Ar4WnEdKkS8'],['그림 읽어주기','kyRcFE8vX2I'],['책 스캔','4ndj_pch4ec']], [['Harper Sharing','MQN2Mjq0Yr8'],['Arsal Reading Club','txPGvv1R4BE'],['영문따','_GX-qgbho5A'],['Mrs Phonics','L5j4z-G0HPs']]],
+      ['Kipper the Clown', [['실물책','Q11Gd13x_WU'],['그림 읽어주기','-LZGKnbKJlo']], [['Harper Sharing','KR7YL2YplPw'],['Arsal Reading Club','VT0hmNRMCck'],['영문따','NEcEH4g9UMk']]],
+      ['The Jumble Sale', [['실물책','8HyjO3mz0fc'],['그림 읽어주기','SULxKVzyfmg']], [['Harper Sharing','P8rnJ9O_P6I'],['Arsal Reading Club','bq7Wsi4fslU'],['영문따','TwobIqpL-C4']]],
+      ['Kipper’s Idea', [['실물책','aeWJskgMI4I'],['그림 읽어주기','lJdO_kljYzQ']], [['Harper Sharing','JPJeDNM67rM'],['Arsal Reading Club','-QQsbQjTS94'],['영문따','Qn49cK35sdE'],['Mrs Phonics','wqPIPWGLAEU']]],
+      ['At the Seaside', [['실물책','e_w7gwnicpk'],['그림 읽어주기','XbOvALfRo0U']], [['Harper Sharing','C8kuU6EVoIc'],['Arsal Reading Club','KWwbj02k4IY'],['영문따','DHPq2oALI34'],['Mrs Phonics','JtyzLtMImis']]],
+      ['The Snowman', [['실물책','YriAwZpYr5o'],['그림 읽어주기','oUozNi499vg']], [['Harper Sharing','2p74V5W5G00'],['Arsal Reading Club','fIvOLKsr3sU'],['영문따','5farIl3jlwo']]],
+      ['Strawberry Jam', [['실물책','YVjzyReJ1WI'],['그림 읽어주기','yXfIzi5wSHw']], [['Harper Sharing','FuMUp4BTEBE'],['영문따','JES9xWLl8bI'],['Mrs Phonics','KZwBDAlFNw0']]],
+      ['The Barbecue', [['실물책','Yo1V9vlvm8M'],['그림 읽어주기','mPb44KtoVGo']], [['Harper Sharing','QpjqYgPx5z8'],['Arsal Reading Club','nt8ib1-IrNE'],['영문따','BhBG83VuFVM']]],
+      ['The Carnival', [['실물책','StV2pUaeLBA'],['그림 읽어주기','msVlL6A4mD8']], [['Harper Sharing','XDc5rJ-yDpI'],['Arsal Reading Club','2SeYdCRaBzI'],['영문따','-L6IYlKPzIo']]],
+      ['At the Pool', [['실물책','v5Szxt1-6PM'],['그림 읽어주기','pPYzLgqdMIo']], [['Harper Sharing','k81c4oHjyDE'],['Arsal Reading Club','DDtm5jJMk08'],['영문따','785I2peS_Rs']]],
+      ['Bull’s Eye', [['실물책','mD6aGRuFnD8'],['그림 읽어주기','GmzLuY4rBvU']], [['Arsal Reading Club','jhNKcNRd_AI'],['영문따','vdlOLSdmEeM']]],
+      ['Book Week', [['실물책','QWfOf51uJ24'],['그림 읽어주기','I3Q0cb90f4c']], [['Arsal Reading Club','4SuKpB6iPas'],['영문따','54rjXrDLTdI'],['Mrs Phonics','ysAk01mO5ks']]],
+      ['The Cold Day', [['실물책','ZQ7138qKL9k'],['그림 읽어주기','CCU7Gc8FIVI']], [['Harper Sharing','e-GmlLLTDPk'],['Arsal Reading Club','6x15kw-_fgU'],['영문따','8BYwI3bYSlI']]],
+      ['The Duck Race', [['그림 읽어주기','iIuEJz2P2Xo']], [['Harper Sharing','7Ptu36AZf34'],['Arsal Reading Club','2rLIZA4abVE'],['Mrs Phonics','HEG0YmbRv00']]],
+      ['The Ice Rink', [['그림 읽어주기','hA85wDpSV-M']], [['Harper Sharing','5dsV0e7Hv68'],['Arsal Reading Club','ktdKhr9X5GI'],['Mrs Phonics','xQwG4HZ0Jm0']]],
+      ['The Mud Bath', [['그림 읽어주기','PUOwLRdm9g0']], [['Harper Sharing','ur0HCEhX11A'],['Arsal Reading Club','XjQ9_j5HI4k'],['Mrs Phonics','oLQPaHfnGu4']]],
+      ['Pond Dipping', [['그림 읽어주기','BpQW_b_GN4g']], [['Harper Sharing','48CG406cXOg'],['Arsal Reading Club','sTePdgs3VVI']]],
+      ['Sniff', [['그림 읽어주기','AhXaIt6Ni9s']], [['Arsal Reading Club','0V-8yos8t0Q']]],
+      ['The Steel Band', [['그림 읽어주기','VcFtCjN2cnE']], [['Harper Sharing','yGky6Gz9Gl4'],['Arsal Reading Club','XLKu0T6eqoM'],['Mrs Phonics','KeVlJAFRW-Q']]]
+    ]
+  },
+  {
+    id: 's4', name: 'Stage 4', count: 17,
+    desc: '새집으로 이사 가고, 이야기가 조금씩 길어져요',
+    all: 'Skt1Xv4fokQ',
+    books: [
+      ['House for Sale', [['실물책','oubnw6tbJFM'],['책 스캔','dhenXGjGCF8']], [['Harper Sharing','1oAFBVyD-BE'],['Arsal Reading Club','PEhoK18z1zQ']]],
+      ['The New House', [['실물책','5_DN_PMP5p4'],['책 스캔','sj1jfCQebpE']], [['Harper Sharing','VwGgIRuf_K8'],['Arsal Reading Club','TMdp8Ky7ykM'],['Henry Show','oW3XOL-4hqM'],['Mrs Phonics','nDryo0iqA84']]],
+      ['Come In', [['실물책','k0a8adgVr4A'],['책 스캔','5YY8-YRUtW0']], [['Arsal Reading Club','CRkGihIxukU']]],
+      ['The Secret Room', [['실물책','5JOibHcmEaY'],['책 스캔','xoDZEeXpu8s']], [['Harper Sharing','XocMpx2hrTE'],['Arsal Reading Club','Tdymf4Invec']]],
+      ['The Play', [['실물책','HD-798DCPYc'],['책 스캔','54q4kqAMfWs']], [['Arsal Reading Club','oiOyO5YeEQs']]],
+      ['The Storm', [['실물책','kH3BOd8Dzv4'],['책 스캔','tPnjWbxYKW4']], []],
+      ['Nobody Got Wet', [['실물책','w9C3AJKxg5E']], [['Harper Sharing','LRt-rEif99E'],['Arsal Reading Club','gWHBqRMSBPQ']]],
+      ['Poor Old Mum', [['실물책','siJE5ce6b7Q']], [['Harper Sharing','Ngpf0i-fdqA']]],
+      ['The Weather Vane', [['실물책','0RUaz4ggUgU']], [['Harper Sharing','gjBBkMcX5Ck'],['Arsal Reading Club','0SRDlozL_MU']]],
+      ['The Wedding', [['실물책','qeSX9zTy5WY']], [['Harper Sharing','cULyzVAUVrI']]],
+      ['The Camcorder', [['실물책','tJeSvP9FMlA']], [['Harper Sharing','v2GND4mvNjI'],['Arsal Reading Club','1mz3Emx3mkA'],['Mrs Phonics','R5YzCXl6XlA']]],
+      ['The Balloon', [['실물책','zDLCKLDudg4']], [['Harper Sharing','zC7d2fELgQU'],['Arsal Reading Club','XhYoN91gjhQ']]],
+      ['The Flying Elephant', [['실물책','A6NgI7J40I4']], [['Harper Sharing','PLrHhDfKta8'],['Arsal Reading Club','zl1Yuc4_2x4']]],
+      ['The Dragon Dance', [['실물책','ICXREMn_dwE']], [['Harper Sharing','Bua5iEaXhbA'],['Arsal Reading Club','-XabfPoa0kE']]],
+      ['Wet Paint', [['실물책','wxpxcpidsqg']], []],
+      ['Swap!', [['실물책','3rVF1rDDSt4']], []],
+      ['The Scarf', [['실물책','bhs7XGcUAwQ']], [['Arsal Reading Club','6E4OW3J1TxU']]]
+    ]
+  },
+  {
+    id: 's5', name: 'Stage 5', count: 6,
+    desc: '마법 열쇠가 나오면서 모험이 시작돼요',
+    all: 'mJhHVQneB9I',
+    books: [
+      ['The Magic Key', [['책 스캔','NjCme93FfNg']], [['Harper Sharing','5qzZhvj3IdM'],['Arsal Reading Club','fG5IFTGQ2KM'],['책벌레, 책볼래?!','9GjFnTICHWQ'],['Henry Show','n1xY-VtnZ8k']]],
+      ['Pirate Adventure', [['책 스캔','YCiGAkbSGm8']], [['Harper Sharing','k6kfJ9odXek'],['Arsal Reading Club','HH_njNRZtZU'],['책벌레, 책볼래?!','JdFnFO-y48Q'],['Henry Show','0UZVGG8Yi-g']]],
+      ['The Dragon Tree', [['책 스캔','zGH-W-PkRQ0']], [['Harper Sharing','4v770DwfUUI'],['Arsal Reading Club','UEg8Kee_Nwg'],['책벌레, 책볼래?!','W94GomCjQ-8']]],
+      ['Gran', [['책 스캔','dzSdMuP-K-E']], [['Arsal Reading Club','MZ_yqZvkWRA']]],
+      ['Castle Adventure', [['책 스캔','vaEQhPb80yA']], [['Harper Sharing','wCug0B26e0M'],['Arsal Reading Club','FAMqC_CmsTI'],['책벌레, 책볼래?!','SBkdh74PsgU']]],
+      ['Village in the Snow', [['책 스캔','kntjBy4Rx04']], [['Harper Sharing','MfKSrw1J2zg'],['Arsal Reading Club','J0ExZtQjJM0'],['책벌레, 책볼래?!','X1eVp97V514']]]
+    ]
+  },
+  {
+    id: 's6', name: 'Stage 6', count: 3,
+    desc: '시대와 장소를 넘나드는 모험이 이어져요',
+    all: 'k_b6173zicE',
+    books: [
+      ['Kipper and the Giant', [['책 스캔','383-bwieH-Y']], [['Harper Sharing','5RZDVcG0GGI'],['Arsal Reading Club','y2aP8eXXGVI'],['책벌레, 책볼래?!','1ERm20cryXg']]],
+      ['In the Garden', [['책 스캔','JjEdAU384NA']], [['Arsal Reading Club','tidF-_ia2jg'],['책벌레, 책볼래?!','kbTVA_wR3Zo']]],
+      ['Land Of The Dinosaurs', [['책 스캔','PV-YMfCJYoQ']], [['Harper Sharing','OPNN_vDB6Qw'],['Arsal Reading Club','_loxFq5nw8w']]]
+    ]
+  },
+  {
+    id: 's7', name: 'Stage 7', count: 6,
+    desc: '이야기가 훨씬 길고 탄탄해져요',
+    all: '0NgaTv_stNw',
+    books: [
+      ['Red Planet', [['책 스캔','dFwQq_D9u-A']], [['Fun Reading','aep3iNQU0AY'],['The English District','oBQ07AoByP8']]],
+      ['The Willow Pattern Plot', [['책 스캔','bV_T0THtg_U']], [['Harper Sharing','hzKTOM1ijAw'],['The English District','Df7uNvios4c']]],
+      ['The Broken Roof', [['책 스캔','HXarih6TQzc']], [['Harper Sharing','vVO-7A2Fb_I'],['Fun Reading','LU7lswTKlbU'],['Henry Show','XkLOnGB8jAw'],['The English District','yEkm8o-TNW0']]],
+      ['Submarine Adventure', [['책 스캔','XeQsMz4A4Sk']], [['Harper Sharing','PJ_q0CbriL0'],['Fun Reading','q2-F8r6w4fA'],['Henry Show','iGmfhfLxMR8'],['The English District','BAUCYcM6EfM']]],
+      ['Lost In The Jungle', [['책 스캔','GhkO2sF4Eb0']], [['Fun Reading','SuTS6ONEXsE'],['Henry Show','Ri74t-gjhrk'],['The English District','ZvqbF3-oIYQ']]],
+      ['The Lost Key', [['책 스캔','5gub95KMB-w']], [['Henry Show','GfityadC57w'],['The English District','tlqjXxVVL-Q']]]
+    ]
+  },
+  {
+    id: 's8', name: 'Stage 8', count: 4,
+    desc: '더 먼 곳으로 떠나는 모험 이야기예요',
+    all: 'egtr70tRx7A',
+    books: [
+      ['The kidnappers', [['책 스캔','hPRZ3C1YZQ4']], [['Harper Sharing','ERe0Z2mk5Eg'],['Fun Reading','a1ltPm7LUqg'],['Henry Show','ypx-BobJTbY'],['The English District','1QH0rU9zHF4']]],
+      ['The Rainbow Machine', [['책 스캔','c4ze2snU_Hw']], [['Fun Reading','0UpDu4Zq19M'],['Henry Show','qiq6EZwk04E'],['The English District','GEgiqgEmwZQ']]],
+      ['Egyptian Adventure', [['책 스캔','qUegCI6sRbE']], [['Henry Show','dVb6rH1oYmY'],['The English District','Gr1GgkB5xsM']]],
+      ['A day in London', [['책 스캔','D0n_STGl2Y4']], [['Fun Reading','kdrJfO7tNlE'],['Henry Show','wfll8Wj3rjg'],['The English District','xpnJlrUx2ng']]]
+    ]
+  },
+  {
+    id: 's9', name: 'Stage 9', count: 10,
+    desc: '챕터북으로 넘어가기 전 마지막 단계예요',
+    all: null,
+    books: [
+      ['Storm Castle', [['영국아빠 낭독','1gIm9evEhRQ']], [['Fun Reading','3Zg9OTzH13k'],['Henry Show','4F5RZV6h4AQ'],['The English District','1yzk5oTLFlE']]],
+      ['Superdog', [['영국아빠 낭독','jJ713BE5BfA']], [['Fun Reading','oU6Fe0_0mFg'],['Henry Show','cp7jmdwfBPk'],['The English District','xGqBMLKFxcE']]],
+      ['Survival Adventure', [['영국아빠 낭독','6mD8ASkzNjs']], [['Fun Reading','fJJv2YaXpaY'],['Henry Show','NAz8gjK0Tv4'],['The English District','_tp0aKBPKOQ']]],
+      ['The Blue Eye', [['영국아빠 낭독','ws8iDxEVucw']], [['Henry Show','4A9I3edwbd4'],['The English District','NZCcqZZGfmI']]],
+      ['Rescue!', [['영국아빠 낭독','bNi7TvsM7qo']], [['Henry Show','cpI4djDw2BQ'],['The English District','fw6ZWM64hpo']]],
+      ['Dutch Adventure', [['영국아빠 낭독','gsv0-lNcFaE']], [['Fun Reading','WAsuyqqXfG0'],['Henry Show','5lzQCLADzxU'],['The English District','y3TNjJgnoo4']]],
+      ['The Finest in the Land', [['영국아빠 낭독','pHMbKbmnkQk']], [['Fun Reading','mF4TafKDRtg'],['Henry Show','HinH9nSKVDg'],['The English District','0h5vEct6CqI']]],
+      ['The Litter Queen', [['책 스캔','JqPDQPKevxw'],['영국아빠 낭독','BixL-qY4Zdk']], [['Fun Reading','Xl96kM1amKA'],['Henry Show','GdCA-CW0Vjw'],['The English District','wyoiFwmN6p0']]],
+      ['The Quest', [['책 스캔','GGHYIpr5npE'],['영국아빠 낭독','iI4IYSZhwRA']], [['Henry Show','BR1xnAm-Om8'],['The English District','oO2hqE_qDQk']]],
+      ['Green Island', [['책 스캔','wWviIE7KoCc'],['영국아빠 낭독','y2htSd5cQYU']], [['Henry Show','edGrupgE9zQ'],['The English District','t5bZZwLKF5M']]]
+    ]
+  }
+];
+
+const ANIME = [
+  ['1 HMS Sweet Tooth','SOOvk7_zyDI'], ['2 Lug and the Giant Storks','1SL13phQMsc'],
+  ['3 The Rook King','5badqdr_Y0Y'], ['4 Clutterland Band','PwkXGFpNQOM'],
+  ['5 Troll Talk','0KFgAFv7u14'], ['6 The Patchworker','QbDWoW2ESaI'],
+  ['7 Code Calling','nGlLCEVuERo'], ['8 Zandoodle and the Weezlebang','RLLCc0DI34o'],
+  ['9 Biff of the Jungle','N03yi74L7qQ'], ["10 Nadim's Machine",'Cw4Tqolmr-s'],
+  ['11 The Flying Circus','tsIgqii4IKs'], ['12 Fraser the Eraser','fg01cvpgdmY'],
+  ['13 The Anneena Academy','3fQFtwGzuXk'], ['14 Dragon Land','3LaBGdfIId4'],
+  ['15 The Queen of Hearts','snkzGVF9Yik'], ['16 Floppy and the Puppies','_hlUpN32Od4'],
+  ['17 The Giant and the Knee Nibblers','oAdXPsvPQuE'], ['18 The Cream Cake Mystery','RK5t3AgigzU'],
+  ['19 Mister Hansel and Miss Gretel','kVjs6I5Ljd8'], ['20 The Sound Monster','JADF02MwhT4'],
+  ['21 Tumbleweed Desert','tCDh_2xsVR8'], ['22 The Stone of Contentment','S-vTKT5lQj8'],
+  ['23 The Demon Drill','4f7Otb1gkNk'], ['24 Fabulous Fancy Foods','YZ9MaAPj23Q'],
+  ['25 The Fountain of Youth','_7Ik6DwDrJ4'], ['26 Underwater World','rdNmyRnYXY4']
+];
+
+let activeTab = sessionStorage.getItem('ort_tab') || 'all';
+let unseenOnly = false;
+let query = '';
+
+const keyOf = (sid, idx) => `ort_${sid}_${idx}`;
+const isDone = (sid, idx) => localStorage.getItem(keyOf(sid, idx)) === '1';
+const setDone = (sid, idx, val) => {
+  if (val) localStorage.setItem(keyOf(sid, idx), '1');
+  else localStorage.removeItem(keyOf(sid, idx));
+};
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderTabs() {
+  const el = document.getElementById('tabs');
+  const items = [{id:'all', label:'전체 (166)'}, ...STAGES.map(s => ({id:s.id, label:`${s.name} (${s.count})`})), {id:'anime', label:'애니 26편'}];
+  el.innerHTML = items.map(t => `<button type="button" class="tab ${activeTab===t.id?'active':''}" data-tab="${t.id}">${t.label}</button>`).join('');
+  el.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    activeTab = b.dataset.tab;
+    sessionStorage.setItem('ort_tab', activeTab);
+    renderTabs();
+    renderContent();
+  });
+}
+
+function updateStats() {
+  let done = 0, total = 0, nextBook = null;
+  for (const s of STAGES) {
+    s.books.forEach((b, i) => {
+      total++;
+      if (isDone(s.id, i)) done++;
+      else if (!nextBook) nextBook = { stage: s.name, idx: i+1, book: b };
+    });
+  }
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('total-stat').textContent = `${done} / ${total}권 (${pct}%)`;
+  document.getElementById('total-fill').style.width = `${pct}%`;
+
+  const nc = document.getElementById('next-card');
+  if (nextBook) {
+    const btns = nextBook.book[1].map(([lbl, id], idx) =>
+      `<a class="pill ${idx===0?'primary':'secondary'}" href="${YT(id)}" target="_blank" rel="noopener">${esc(lbl)}</a>`
+    ).join('');
+    nc.innerHTML = `
+      <div>
+        <div class="next-label">이어 보기 · ${nextBook.stage} #${nextBook.idx}</div>
+        <div class="next-title">${esc(nextBook.book[0])}</div>
+      </div>
+      <div class="next-btns">${btns}</div>`;
+  } else {
+    nc.innerHTML = `<div><div class="next-label">축하해요!</div><div class="next-title">ORT 166권을 모두 봤어요 🎉</div></div>`;
+  }
+}
+
+function renderContent() {
+  const c = document.getElementById('content');
+  const q = query.trim().toLowerCase();
+  let html = '';
+
+  if (activeTab !== 'anime') {
+    const list = activeTab === 'all' ? STAGES : STAGES.filter(s => s.id === activeTab);
+    for (const s of list) {
+      let sDone = 0;
+      const cards = [];
+      s.books.forEach((b, i) => {
+        const done = isDone(s.id, i);
+        if (done) sDone++;
+        if (unseenOnly && done) return;
+        if (q && !b[0].toLowerCase().includes(q)) return;
+        const mainBtns = b[1].map(([lbl, id], idx) =>
+          `<a class="pill ${idx===0?'primary':'secondary'}" href="${YT(id)}" target="_blank" rel="noopener">▶ ${esc(lbl)}</a>`
+        ).join('');
+        const extraLinks = b[2].length
+          ? `<div class="extra"><span>더 보기:</span>${b[2].map(([lbl, id]) => `<a href="${YT(id)}" target="_blank" rel="noopener">${esc(lbl)}</a>`).join('<span>·</span>')}</div>`
+          : '';
+        cards.push(`
+          <div class="book ${done?'done':''}" data-sid="${s.id}" data-idx="${i}">
+            <div class="book-top">
+              <button type="button" class="chk" aria-label="${esc(b[0])} 봤어요">${done?'✓':''}</button>
+              <div class="book-info">
+                <div class="book-num">${s.name} · #${i+1}</div>
+                <div class="book-name">${esc(b[0])}</div>
+              </div>
+            </div>
+            <div class="links">${mainBtns}</div>
+            ${extraLinks}
+          </div>`);
+      });
+      if (cards.length === 0 && (q || unseenOnly)) continue;
+      const allBtn = s.all ? `<a class="all-listen" href="${YT(s.all)}" target="_blank" rel="noopener">🎧 영국아빠 전권 몰아듣기</a>` : '';
+      html += `
+        <section class="stage-sec">
+          <div class="stage-head">
+            <div>
+              <h2 class="stage-title">${s.name} (${sDone}/${s.count})</h2>
+              <p class="stage-desc">${s.desc}</p>
+            </div>
+            ${allBtn}
+          </div>
+          <div class="book-list">${cards.join('')}</div>
+        </section>`;
+    }
+  }
+
+  if (activeTab === 'all' || activeTab === 'anime') {
+    const aCards = [];
+    ANIME.forEach(([title, id], i) => {
+      const done = isDone('anime', i);
+      if (unseenOnly && done) return;
+      if (q && !title.toLowerCase().includes(q)) return;
+      aCards.push(`
+        <div class="book ${done?'done':''}" data-sid="anime" data-idx="${i}">
+          <div class="book-top">
+            <button type="button" class="chk" aria-label="${esc(title)} 봤어요">${done?'✓':''}</button>
+            <div class="book-info">
+              <div class="book-num">The Magic Key 애니메이션</div>
+              <div class="book-name">${esc(title)}</div>
+            </div>
+          </div>
+          <div class="links"><a class="pill primary" href="${YT(id)}" target="_blank" rel="noopener">▶ 영상 보기</a></div>
+        </div>`);
+    });
+    if (aCards.length > 0) {
+      html += `
+        <section class="stage-sec">
+          <div class="stage-head">
+            <div>
+              <h2 class="stage-title">🎬 보너스: The Magic Key (26편)</h2>
+              <p class="stage-desc">Biff, Chip, Kipper가 마법 열쇠로 모험을 떠나는 TV 애니메이션이에요.</p>
+            </div>
+            <a class="all-listen" href="https://www.youtube.com/channel/UCCe9MH79PsnSTRsHDnqFCAA" target="_blank" rel="noopener">Anna Wise 채널</a>
+          </div>
+          <div class="book-list">${aCards.join('')}</div>
+        </section>`;
+    }
+  }
+
+  c.innerHTML = html || '<div class="empty">조건에 맞는 책이나 영상이 없어요.</div>';
+  c.querySelectorAll('.chk').forEach(btn => {
+    btn.onclick = () => {
+      const card = btn.closest('.book');
+      const sid = card.dataset.sid;
+      const idx = Number(card.dataset.idx);
+      const next = !isDone(sid, idx);
+      setDone(sid, idx, next);
+      updateStats();
+      renderContent();
+    };
+  });
+}
+
+document.getElementById('search').addEventListener('input', e => {
+  query = e.target.value;
+  renderContent();
+});
+
+const unseenBtn = document.getElementById('unseen-btn');
+unseenBtn.onclick = () => {
+  unseenOnly = !unseenOnly;
+  unseenBtn.classList.toggle('active', unseenOnly);
+  renderContent();
+};
+
+const resetAsk = document.getElementById('reset-ask');
+const resetConfirm = document.getElementById('reset-confirm');
+resetAsk.onclick = () => resetConfirm.classList.add('show');
+document.getElementById('reset-no').onclick = () => resetConfirm.classList.remove('show');
+document.getElementById('reset-yes').onclick = () => {
+  Object.keys(localStorage).forEach(k => { if (k.startsWith('ort_')) localStorage.removeItem(k); });
+  resetConfirm.classList.remove('show');
+  updateStats();
+  renderContent();
+};
+
+renderTabs();
+updateStats();
+renderContent();
+</script>
+</body>
+</html>
