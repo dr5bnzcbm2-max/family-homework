@@ -3448,7 +3448,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
   /* ================= 🔤 ORT 영상 지도 진도 · 포인트 ================= */
   /* ort.html 은 진도만 families/{room}-ort 에 저장한다. 보물방 포인트(state.points)는
      이 앱이 가족 방 문서를 통째로 쓰는 유일한 곳이라, 여기서 진도를 읽어 책마다 +10 P 를 맞춘다. */
-  var ORT_URL = FB_BASE + '/families/torchi-family-ort.json';
   var ORT_TOTAL = 166;
   var ORT_PTS = 10;
   var ORT = { count: -1, at: 0, busy: false };
@@ -3503,11 +3502,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     if (sp) { sp.textContent = '💰 ' + state.points + ' P'; }
   }
 
+  function ortUrl() {
+    var room = sanitizeRoom(SYNC.room || DEFAULT_ROOM) || DEFAULT_ROOM;
+    return FB_BASE + '/families/' + encodeURIComponent(room + '-ort') + '.json';
+  }
+
   function ortFetch(quiet) {
     if (!hasFetch() || ORT.busy) { return; }
     ORT.busy = true;
     var room = SYNC.room;
-    fetch(ORT_URL, { cache: 'no-store' }).then(function (r) {
+    fetch(ortUrl(), { cache: 'no-store' }).then(function (r) {
       return (r && r.ok) ? r.json() : null;
     }).then(function (d) {
       ORT.busy = false;
@@ -3537,7 +3541,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     if (!ORT.at || Date.now() - ORT.at > 60000) { ortFetch(true); }
   };
 
-  window.__bsdbg = function () { return { loading: BS.loading, loaded: BS.loaded, room: BS.room, now: bsRoom(), n: bsList().length, syncRoom: SYNC.room, ort: ORT.count, tries: BS.fails }; };
+  window.__bsdbg = function () { return { loading: BS.loading, loaded: BS.loaded, room: BS.room, now: bsRoom(), n: bsList().length, syncRoom: SYNC.room, ort: ORT.count, points: state.points, paid: Object.keys(state.ortPaid||{}), removed: state.dailyRemoved, items: state.items.map(function(x){return x.text+':'+(x.done?1:0)+':'+x.cat;}) }; };
   /* ---- 🎁 보물방 ---- */
   function decoPanelHtml() {
     return '<div class="card roomcard">' +
