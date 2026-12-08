@@ -3537,6 +3537,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     if (!ORT.at || Date.now() - ORT.at > 60000) { ortFetch(true); }
   };
 
+  window.__bsdbg = function () { return { loading: BS.loading, loaded: BS.loaded, room: BS.room, now: bsRoom(), n: bsList().length, syncRoom: SYNC.room, ort: ORT.count, tries: BS.fails }; };
   /* ---- 🎁 보물방 ---- */
   function decoPanelHtml() {
     return '<div class="card roomcard">' +
