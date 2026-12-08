@@ -2671,7 +2671,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
       box.innerHTML = '<p class="planempty">오늘은 학원 일정이 없어요 🌿</p>';
       return;
     }
-    html += '<button class="plabel" data-act="tab" data-tab="treasure" data-tr="sched">📅 오늘 일정</button>';
+    html += '<button class="plabel" data-act="tab" data-tab="treasure" data-tr="sched" aria-label="오늘의 학원 일정 보기">📅 오늘</button>';
     for (i = 0; i < rows.length; i++) {
       html += '<span class="planchip"><b>' + esc(rows[i].time || '종일') + '</b>' + esc(rows[i].title) + '</span>';
     }
