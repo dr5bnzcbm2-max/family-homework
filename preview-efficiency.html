@@ -2029,6 +2029,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     doPull(false);
     connect();
     startPolling();
+    /* 가족 방 코드가 정해진 뒤에 책꽂이 권수를 한 번 읽는다 (지도 요약) */
+    bsEnsureCounts();
   }
 
   function syncNow() {
