@@ -663,7 +663,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
 .bstier:first-child .bsback{border-radius:3px 3px 0 0}
 .bsback{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(150,110,70,.09) 0 2px,rgba(150,110,70,0) 2px 13px),linear-gradient(180deg,#FCF2DE,#F6E8CE 72%,#F0DEC0)}
 .bsback:after{content:'';position:absolute;inset:0;box-shadow:inset 0 6px 8px -4px rgba(90,60,25,.42)}
-.bsrow{position:relative;display:flex;align-items:flex-end;gap:6px;z-index:1}
+.bsrow{position:relative;display:flex;align-items:flex-end;gap:6px;min-height:96px;z-index:1}
 .bsboard{position:relative;height:8px;margin:0 -1px;border-radius:2px 2px 3px 3px;z-index:2;background:linear-gradient(180deg,#EFCDA2,#CE9F67 46%,#B07F46);box-shadow:0 5px 7px rgba(80,50,20,.38),inset 0 1px 0 rgba(255,255,255,.65)}
 .bsboard.thud{animation:bsThud .45s ease}
 @keyframes bsThud{0%,100%{transform:translateY(0)}28%{transform:translateY(2px) scaleY(.9)}62%{transform:translateY(-1px)}}
@@ -686,8 +686,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
 .bsstack{width:38px;height:25px}
 
 /* 비어 있을 때 */
-.bsemptymsg{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:0 14px;pointer-events:none}
-.bsemptymsg span{background:rgba(255,255,255,.94);border:2px dashed #E6D3B4;border-radius:14px;padding:9px 12px;font-size:11.5px;font-weight:900;color:#9A8362;line-height:1.55;text-align:center;box-shadow:0 4px 10px rgba(150,110,70,.12)}
+.bsemptymsg{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:0 26px;pointer-events:none}
+.bsemptymsg span{background:rgba(255,255,255,.94);border:2px dashed #E6D3B4;border-radius:14px;padding:7px 10px;font-size:11px;font-weight:900;color:#9A8362;line-height:1.5;text-align:center;box-shadow:0 4px 10px rgba(150,110,70,.12)}
 
 /* 책을 꽂아 주는 친구 */
 .bschar{position:absolute;right:3px;bottom:0;width:53px;height:63px;z-index:6;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateX(0);transition:transform .92s cubic-bezier(.45,.05,.25,1)}
