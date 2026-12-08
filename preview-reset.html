@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>reset</title></head>
+<body>
+<p id="s">clearing…</p>
+<script>
+try { localStorage.clear(); sessionStorage.clear(); } catch (e) { }
+document.getElementById('s').textContent = 'localStorage cleared';
+</script>
+</body>
+</html>

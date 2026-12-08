@@ -583,6 +583,22 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
 .sumacts{display:flex;flex-direction:column;gap:8px}
 .sumacts .btn{width:100%;min-height:50px;font-size:15px;border-radius:16px}
 .sumacts .btn.ghost{background:rgba(255,255,255,.85)}
+.sump{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#2B78AD;background:#EFF8FE;border:1.5px solid #DCEEFB;border-radius:99px;padding:4px 10px;white-space:nowrap}
+/* 오늘 한눈에 (전체 지도 요약) */
+.todaygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 8px}
+.tcell{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:53px;padding:7px 10px;border-radius:14px;border:2px solid #E7EFF7;background:rgba(255,255,255,.92);text-align:left;box-shadow:0 3px 10px rgba(122,166,198,.08);transition:transform .12s ease}
+.tcell .tline{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:900;color:#7A8FA3;letter-spacing:-.3px;white-space:nowrap}
+.tcell .tval{font-size:14.5px;font-weight:900;color:#3C5468;letter-spacing:-.6px;line-height:1.15;white-space:nowrap}
+.tcell .tval small{font-size:10.5px;font-weight:800;color:#93A7B8;letter-spacing:-.3px}
+.tcell.done{border-color:#C9EEDF;background:#F2FDF8}
+.tcell.done .tval{color:#23795E}
+.tcell:active{transform:scale(.97)}
+/* 오늘의 학원 일정 */
+.todayplan{display:flex;align-items:center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 1px 10px;margin:0}
+.todayplan .plabel{flex:0 0 auto;display:inline-flex;align-items:center;min-height:26px;font-size:11px;font-weight:900;color:#8A5B1E;background:#FFF3D9;border:1.5px solid #F2DDB2;border-radius:99px;padding:0 9px;white-space:nowrap;letter-spacing:-.3px}
+.planchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:26px;font-size:11px;font-weight:900;color:#2B78AD;background:#EFF8FE;border:1.5px solid #DCEEFB;border-radius:99px;padding:0 9px;white-space:nowrap;letter-spacing:-.3px}
+.planchip b{font-weight:900;color:#1D628F}
+.planempty{margin:0;padding:0 2px 10px;font-size:11px;font-weight:800;color:#A9B7C4}
 
 .mapchips{display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 2px 0}
 .mchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;border-radius:99px;border:2px solid #E7EFF7;background:rgba(255,255,255,.92);font-size:11.5px;font-weight:900;color:#7A8FA3;padding:0 12px;white-space:nowrap}
@@ -877,9 +893,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
         <div class="sumtop">
           <span class="sumchip">👑 <b id="sumName">또르치</b>의 하루 방</span>
           <span class="sumstars" id="sumStars">⭐ 0개</span>
+          <span class="sump" id="sumPts">💰 0 P</span>
         </div>
         <h2 class="sumtitle" id="sumTitle">5개 방이 대기 중이에요</h2>
         <p class="sumsub" id="sumSub">방 이름을 누르면 그 방으로 들어가요.</p>
+        <div class="todaygrid" id="todaySum" aria-label="오늘 한눈에 보기"></div>
+        <div class="todayplan" id="todayPlan" aria-label="오늘의 학원 일정"></div>
         <div class="sumacts">
           <button class="btn primary wide" data-act="tab" data-tab="treasure" data-tr="cal">📅 한 달 달력 보기</button>
           <button class="btn ghost wide" data-act="goToday">✨ 오늘 할 일 바로가기</button>
@@ -1261,12 +1280,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
       [6, '', '가족 나들이', '']
     ];
   }
-  /* 매일 새로 생기는 기본 할 일 (하루 4가지) — 날짜별로 같은 id 를 써서 두 폰이 동시에 열어도 겹치지 않는다 */
+  /* 매일 새로 생기는 기본 할 일 — 숙제 방 4가지 + 운동 방 1가지(줄넘기).
+     날짜별로 같은 id 를 써서 두 폰이 동시에 열어도 겹치지 않는다 */
   var DAILY_TASKS = ['구몬', '받아쓰기', '리딩', '리틀테일즈'];
+  /* 2026-12-08 사용자 지시: 운동 방에도 매일 기본 항목 '줄넘기'를 하나 만들어 둔다 */
+  var DAILY_EXERCISE = '줄넘기';
   function dailyItems(t) {
-    var out = [];
-    for (var i = 0; i < DAILY_TASKS.length; i++) {
-      out.push({ id: 'daily-' + t + '-' + i, text: DAILY_TASKS[i], type: '숙제', done: false, date: t, cat: guessCat(DAILY_TASKS[i]) });
+    var out = [], list = DAILY_TASKS.concat([DAILY_EXERCISE]), i;
+    for (i = 0; i < list.length; i++) {
+      out.push({ id: 'daily-' + t + '-' + i, text: list[i], type: '숙제', done: false, date: t, cat: guessCat(list[i]) });
     }
     return out;
   }
@@ -1415,6 +1437,27 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
 
     /* 오늘 몫의 기본 할 일을 이미 채웠는지 (같은 날 다시 만들지 않기) */
     out.dailySeededDate = isYmd(s.dailySeededDate) ? s.dailySeededDate : '';
+    /* 오늘 기본 항목을 손으로 지운 기록 (지운 날은 다시 만들지 않는다) — 최근 3일치만 남긴다 */
+    out.dailyRemoved = [];
+    var drm = Array.isArray(s.dailyRemoved) ? s.dailyRemoved : [];
+    var drmToday = todayKey();
+    for (var dmi = 0; dmi < drm.length; dmi++) {
+      var dmv = String(drm[dmi] == null ? '' : drm[dmi]);
+      if (!/^daily-\d{4}-\d{2}-\d{2}-\d+$/.test(dmv)) { continue; }
+      if (Math.abs(dayDiff(drmToday, dmv.slice(6, 16))) > 2) { continue; }
+      if (out.dailyRemoved.indexOf(dmv) < 0) { out.dailyRemoved.push(dmv); }
+    }
+    /* ORT 책을 봤다고 체크해 포인트를 받은 기록 (책마다 한 번) */
+    out.ortPaid = {};
+    var orp = isObj(s.ortPaid) ? s.ortPaid : {};
+    var orn = 0;
+    for (var ork in orp) {
+      if (!orp.hasOwnProperty(ork)) { continue; }
+      if (!/^[a-z0-9_-]{1,40}$/i.test(ork)) { continue; }
+      if (orp[ork] !== 1) { continue; }
+      out.ortPaid[ork] = 1;
+      if (++orn >= 220) { break; }
+    }
 
     out.updatedAt = Math.max(0, Number(s.updatedAt) || 0);
     return out;
@@ -1539,22 +1582,49 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     return n;
   }
 
-  /* 오늘 몫의 기본 할 일(구몬·받아쓰기·리딩·리틀테일즈)이 아직 없으면 한 번만 채운다 */
+  /* 오늘 기본 항목을 손으로 지웠는지 (지운 날은 그 항목을 다시 만들지 않는다) */
+  function removedDaily(id) {
+    var ids = Array.isArray(state.dailyRemoved) ? state.dailyRemoved : [];
+    return ids.indexOf(id) >= 0;
+  }
+  function markDailyRemoved(id) {
+    if (!/^daily-\d{4}-\d{2}-\d{2}-\d+$/.test(String(id || ''))) { return; }
+    if (!Array.isArray(state.dailyRemoved)) { state.dailyRemoved = []; }
+    if (state.dailyRemoved.indexOf(id) < 0) { state.dailyRemoved.push(id); }
+    if (state.dailyRemoved.length > 40) { state.dailyRemoved = state.dailyRemoved.slice(state.dailyRemoved.length - 40); }
+  }
+  function unmarkDailyRemoved(id) {
+    if (!Array.isArray(state.dailyRemoved)) { return; }
+    var i = state.dailyRemoved.indexOf(id);
+    if (i >= 0) { state.dailyRemoved.splice(i, 1); }
+  }
+
+  /* 오늘 몫의 기본 할 일(숙제 4가지 + 운동 줄넘기)을 채운다.
+     - 처음 여는 날: 한 번에 모두 채운다.
+     - 이미 채운 날에 빠진 기본 항목이 있으면(예: 2026-12-08 새로 생긴 줄넘기) 그것만 보충한다.
+     - 손으로 지운 항목(dailyRemoved)은 그날 다시 만들지 않는다. */
   function ensureDaily(t) {
     t = t || todayKey();
-    if (state.dailySeededDate === t) { return 0; }
-    var i, it, have = {}, hasOwn = false;
+    var i, it, src = dailyItems(t), added = 0, have = {}, haveId = {}, hasOwn = false;
     for (i = 0; i < state.items.length; i++) {
       it = state.items[i];
       if (it.date !== t) { continue; }
       hasOwn = true;
       have[it.text] = 1;
+      haveId[it.id] = 1;
     }
-    /* 오늘 이미 손으로 넣은(또는 다른 폰이 넣은) 할 일이 있으면 새로 만들지 않는다 */
-    if (hasOwn) { state.dailySeededDate = t; return 0; }
-    var src = dailyItems(t), added = 0;
+    if (state.dailySeededDate !== t) {
+      /* 오늘 기본 할 일을 아직 채운 적이 없는 날 */
+      /* 오늘 이미 손으로 넣은(또는 다른 폰이 넣은) 할 일이 있으면 새로 만들지 않는다 */
+      if (hasOwn) { state.dailySeededDate = t; return 0; }
+    } else if (!hasOwn) {
+      /* 오늘 몫을 모두 지운 경우에는 다시 만들지 않는다 */
+      return 0;
+    }
+    /* 빠진 기본 항목만 채운다 (이미 있는 이름·id, 손으로 지운 항목은 건너뛴다) */
     for (i = 0; i < src.length; i++) {
-      if (have[src[i].text]) { continue; } /* 같은 이름이 이미 오늘 목록에 있으면 겹쳐 넣지 않는다 */
+      if (have[src[i].text] || haveId[src[i].id]) { continue; }
+      if (removedDaily(src[i].id)) { continue; }
       state.items.push(src[i]);
       added++;
     }
@@ -1702,6 +1772,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     var bps = s.balancePicks || [];
     for (i = 0; i < bps.length; i++) { out.push('b:' + bps[i].q + ',' + bps[i].side + ',' + bps[i].who); }
     out.push('d:' + String(s.dailySeededDate || ''));
+    out.push('dr:' + (Array.isArray(s.dailyRemoved) ? s.dailyRemoved.join('+') : ''));
+    var orKeys = [];
+    var orMap = (s.ortPaid && typeof s.ortPaid === 'object') ? s.ortPaid : {};
+    for (var ok3 in orMap) { if (orMap.hasOwnProperty(ok3) && orMap[ok3] === 1) { orKeys.push(ok3); } }
+    orKeys.sort();
+    out.push('op:' + orKeys.join('+'));
     var hks = [];
     for (var hk2 in (s.history || {})) { if (s.history.hasOwnProperty(hk2)) { hks.push(hk2); } }
     hks.sort();
@@ -1728,7 +1804,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
       if (document.activeElement && document.activeElement.id) { focusId = document.activeElement.id; }
       if (focusId === 'newItem' || focusId === 'newComment' || focusId === 'newCommentMap') { caret = document.activeElement.selectionStart; }
     } catch (e) { focusId = ''; caret = null; }
+    var keepPaid = isObj(state.ortPaid) ? state.ortPaid : {};
     state = next;
+    /* 다른 폰의 오래된 상태에 ORT 적립 기록이 없더라도 이미 받은 책은 다시 적립하지 않는다 */
+    for (var pk in keepPaid) {
+      if (!keepPaid.hasOwnProperty(pk) || !keepPaid[pk]) { continue; }
+      state.ortPaid[pk] = 1;
+    }
     /* 다른 폰 상태에 오늘 몫 기본 할 일이 아직 없으면 여기서 채워 다시 전송한다 */
     fillToday(true);
     persist();
@@ -1947,6 +2029,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     doPull(false);
     connect();
     startPolling();
+    /* 가족 방 코드가 정해진 뒤에 책꽂이 권수를 한 번 읽는다 (지도 요약) */
+    bsEnsureCounts();
   }
 
   function syncNow() {
@@ -2539,6 +2623,61 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     el.innerHTML = commentCard('map', 3);
   }
 
+  /* ---- 오늘 한눈에: 숙제 · 운동 · 책꽂이 · ORT ---- */
+  function todaySumData() {
+    var all = todaysItems();
+    var books = bsList(), bkToday = 0, i;
+    for (i = 0; i < books.length; i++) { if (books[i].date === todayKey()) { bkToday++; } }
+    return {
+      hw: roomStat('homework', all),
+      ex: roomStat('exercise', all),
+      bookToday: bkToday,
+      bookTotal: books.length,
+      ort: ORT.count
+    };
+  }
+
+  function renderTodaySum() {
+    var box = $('todaySum');
+    if (!box) { return; }
+    var d = todaySumData();
+    var full = function (rs) { return rs.total > 0 && rs.done >= rs.total; };
+    var html = '';
+    html += '<button class="tcell' + (full(d.hw) ? ' done' : '') + '" data-act="tab" data-tab="homework" aria-label="숙제 방으로 들어가기">' +
+      '<span class="tline">📝 숙제</span><span class="tval">' + d.hw.done + '/' + d.hw.total + '</span></button>';
+    html += '<button class="tcell' + (full(d.ex) ? ' done' : '') + '" data-act="tab" data-tab="exercise" aria-label="운동 방으로 들어가기">' +
+      '<span class="tline">⚽ 운동</span><span class="tval">' + d.ex.done + '/' + d.ex.total + '</span></button>';
+    html += '<button class="tcell' + (d.bookToday > 0 ? ' done' : '') + '" data-act="tab" data-tab="reading" aria-label="독서 방 책꽂이 보기">' +
+      '<span class="tline">📚 책꽂이</span><span class="tval">오늘 ' + d.bookToday + '권 <small>· 총 ' + d.bookTotal + '권</small></span></button>';
+    html += '<button class="tcell' + (d.ort >= ORT_TOTAL ? ' done' : '') + '" data-act="ortGo" aria-label="ORT 영상 지도 열기">' +
+      '<span class="tline">🔤 ORT</span><span class="tval">' + (d.ort < 0 ? '· · ·' : d.ort) + '/' + ORT_TOTAL + '권</span></button>';
+    box.innerHTML = html;
+  }
+
+  /* ---- 오늘의 학원 일정 (요일별 고정 일정) ---- */
+  function todayPlanRows() {
+    var d = todayIdx(), rows = [], i;
+    for (i = 0; i < state.schedule.length; i++) {
+      if (state.schedule[i].day === d) { rows.push(state.schedule[i]); }
+    }
+    rows.sort(byTime);
+    return rows;
+  }
+  function renderTodayPlan() {
+    var box = $('todayPlan');
+    if (!box) { return; }
+    var rows = todayPlanRows(), i, html = '';
+    if (!rows.length) {
+      box.innerHTML = '<p class="planempty">오늘은 학원 일정이 없어요 🌿</p>';
+      return;
+    }
+    html += '<button class="plabel" data-act="tab" data-tab="treasure" data-tr="sched">📅 오늘 일정</button>';
+    for (i = 0; i < rows.length; i++) {
+      html += '<span class="planchip"><b>' + esc(rows[i].time || '종일') + '</b>' + esc(rows[i].title) + '</span>';
+    }
+    box.innerHTML = html;
+  }
+
   /* ---- 🗺️ 전체 지도 ---- */
   function renderMap() {
     var all = todaysItems();
@@ -2558,6 +2697,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     var set = function (id, html) { var el = $(id); if (el) { el.innerHTML = html; } };
     set('sumName', esc(state.childName));
     set('sumStars', '⭐ ' + state.stickers + '개');
+    set('sumPts', '💰 ' + state.points + ' P');
     set('sumTitle', esc(title));
     set('sumSub', (total
       ? '오늘 할 일 <b>' + done + '/' + total + '</b> 완료 · 스티커 <b>' + state.stickers + '</b>개'
@@ -2581,6 +2721,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     var stage = $('mapStage');
     if (stage) { stage.classList.toggle('motion', motionOn); }
     setMotionChip();
+    /* 오늘 한눈에 · 오늘 학원 일정 · 책꽂이 권수(아직이면 불러오기) */
+    renderTodaySum();
+    renderTodayPlan();
+    bsEnsureCounts();
   }
 
   function setMotionChip() {
@@ -2720,7 +2864,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
         '<input id="bookTitle" type="text" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="책 제목" placeholder="책 제목 (안 써도 돼요)" value="' + esc(BS.title) + '">' +
         '<button class="btn primary" data-act="bookPick">📷 표지 찍기</button>' +
         '</div>' +
-        '<p class="bshint">표지를 찍으면 책 친구가 받아다 책꽂이에 쏙 꽂아 줘요. 사진 보관함에서 골라도 돼요.</p>' +
+        '<p class="bshint">표지를 찍으면 책 친구가 받아다 책꽂이에 쏙 꽂아 줘요. 사진 보관함에서 골라도 돼요. 새 책 한 권마다 보물방 포인트 <b>+10 P</b>도 같이 쌓여요.</p>' +
         '</div>';
     }
 
@@ -2746,6 +2890,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
   var BS_MAXW = 240, BS_MAXH = 320;
   var BS_Q = [0.72, 0.64, 0.56];
   var BS_MAX_CHARS = 90000; /* data URL 길이 상한 (약 67KB) */
+  var BOOK_PTS = 10;        /* 새 책 한 권을 꽂을 때 보물방 포인트 */
 
   function bsRoom() { return sanitizeRoom(SYNC.room || DEFAULT_ROOM) || DEFAULT_ROOM; }
   function bsUrl(sub) {
@@ -2888,6 +3033,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     if (c1) { c1.textContent = n + '권'; }
     var c2 = $('bsRoomCount');
     if (c2) { c2.textContent = ' · 📚 책꽂이 ' + n + '권'; }
+    /* 지도 요약의 책꽂이 권수도 함께 맞춘다 */
+    renderTodaySum();
   }
 
   function bsFetch(silent) {
@@ -2900,7 +3047,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
         if (!r || !r.ok) { throw new Error('http ' + (r ? r.status : '?')); }
         return r.text();
       }).then(function (txt) {
-        if (room !== bsRoom()) { done(); return; }
+        if (room !== bsRoom()) {
+          done();
+          /* 그사이 가족 방 코드가 바뀌었으면 새 방 책꽂이를 다시 읽는다 */
+          setTimeout(function () { bsEnsureCounts(); }, 60);
+          return;
+        }
         var data = null;
         try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
         var next = {}, k, nb;
@@ -2913,6 +3065,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
         }
         BS.books = next;
         BS.loaded = true;
+        BS.room = room;
         BS.lastOkAt = Date.now();
         bsPaint();
         bsFlushRetry();
@@ -2994,6 +3147,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
 
   function bsStop() {
     if (BS.timer) { clearInterval(BS.timer); BS.timer = null; }
+  }
+
+  /* 지도에서 책꽂이 권수만 필요할 때: 아직 안 읽었으면 한 번, 오래됐으면 다시 읽는다 */
+  function bsEnsureCounts() {
+    if (!hasFetch() || BS.loading) { return; }
+    if (!BS.loaded) { bsFetch(true); return; }
+    if (Date.now() - (BS.lastOkAt || 0) > 120000) { bsFetch(true); }
   }
 
   function bsFlushRetry() {
@@ -3198,11 +3358,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
       BS.pending = animate ? b.id : '';
       bsPaint();
       bsPut(b, 0, true);
+      /* 새 책이 꽂히면 보물방 포인트를 바로 적립 (책 한 권당 한 번) */
+      state.points += BOOK_PTS;
+      save();
+      paintPoints();
       if (animate) {
         bsPlayInsert(b.id);
+        toast('📚 새 책 한 권! 보물방 포인트 +' + BOOK_PTS + ' P');
       } else {
         BS.pending = '';
-        toast('📚 책꽂이에 쏙 꽂았어요!');
+        toast('📚 책꽂이에 쏙 꽂았어요! · +' + BOOK_PTS + ' P');
       }
     });
   }
@@ -3280,6 +3445,102 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     } catch (e) { toast('지우지 못했어요'); }
   }
 
+  /* ================= 🔤 ORT 영상 지도 진도 · 포인트 ================= */
+  /* ort.html 은 진도만 families/{room}-ort 에 저장한다. 보물방 포인트(state.points)는
+     이 앱이 가족 방 문서를 통째로 쓰는 유일한 곳이라, 여기서 진도를 읽어 책마다 +10 P 를 맞춘다. */
+  var ORT_TOTAL = 166;
+  var ORT_PTS = 10;
+  var ORT = { count: -1, at: 0, busy: false };
+
+  function ortPaint() {
+    if (ORT.count < 0) { return; }
+    var prog = $('ortProg');
+    if (prog) { prog.textContent = ORT.count + ' / ' + ORT_TOTAL + '권'; }
+    var fill = $('ortFill');
+    if (fill) { fill.style.width = Math.round((ORT.count / ORT_TOTAL) * 100) + '%'; }
+  }
+
+  /* 봤다고 체크된 책 id 목록 (애니메이션 26편은 책이 아니라서 빼 둔다) */
+  function ortDoneIds(done) {
+    var ids = [];
+    if (!isObj(done)) { return ids; }
+    for (var k in done) {
+      if (!done.hasOwnProperty(k) || !done[k]) { continue; }
+      if (k.indexOf('anime_') === 0) { continue; }
+      ids.push(String(k));
+    }
+    return ids;
+  }
+
+  /* 새로 본 책은 +10 P, 체크를 푼 책은 받은 만큼 돌려놓는다 (책마다 한 번) */
+  function ortAward(ids) {
+    var got = 0, back = 0, i, id, map = {};
+    for (i = 0; i < ids.length; i++) {
+      id = ids[i];
+      map[id] = 1;
+      if (state.ortPaid[id]) { continue; }
+      state.ortPaid[id] = 1;
+      state.points += ORT_PTS;
+      got++;
+    }
+    for (id in state.ortPaid) {
+      if (!state.ortPaid.hasOwnProperty(id) || map[id]) { continue; }
+      delete state.ortPaid[id];
+      var cut = Math.min(ORT_PTS, state.points);
+      state.points -= cut;
+      if (cut > 0) { back++; }
+    }
+    return { got: got, back: back };
+  }
+
+  function paintPoints() {
+    var el = $('ptNum');
+    if (el) { el.textContent = String(state.points); }
+    var m = $('decoMoney');
+    if (m) { m.innerHTML = '💰 <b>' + state.points + '</b> P'; }
+    var sp = $('sumPts');
+    if (sp) { sp.textContent = '💰 ' + state.points + ' P'; }
+  }
+
+  function ortUrl() {
+    var room = sanitizeRoom(SYNC.room || DEFAULT_ROOM) || DEFAULT_ROOM;
+    return FB_BASE + '/families/' + encodeURIComponent(room + '-ort') + '.json';
+  }
+
+  function ortFetch(quiet) {
+    if (!hasFetch() || ORT.busy) { return; }
+    ORT.busy = true;
+    var room = SYNC.room;
+    fetch(ortUrl(), { cache: 'no-store' }).then(function (r) {
+      return (r && r.ok) ? r.json() : null;
+    }).then(function (d) {
+      ORT.busy = false;
+      if (room !== SYNC.room) { return; }
+      if (!isObj(d)) { return; }
+      if (!isObj(state.ortPaid)) { state.ortPaid = {}; }
+      var ids = ortDoneIds(d.done);
+      ORT.count = Math.min(ORT_TOTAL, ids.length);
+      ORT.at = Date.now();
+      var res = ortAward(ids);
+      if (res.got || res.back) {
+        save();
+        paintPoints();
+        if (!quiet) {
+          if (res.got) { toast('📚 ORT ' + res.got + '권 봤어요! 보물방 포인트 +' + (res.got * ORT_PTS) + ' P'); }
+          else { toast('ORT 기록이 바뀌어 포인트 ' + (res.back * ORT_PTS) + ' P를 돌려놨어요'); }
+        }
+      }
+      ortPaint();
+      renderTodaySum();
+    }).catch(function () { ORT.busy = false; });
+  }
+
+  /* 영어책 방에서 부를 때: 지금 숫자를 그리고, 1분 넘게 오래됐으면 다시 읽는다 */
+  window.__ortPaint = function () {
+    ortPaint();
+    if (!ORT.at || Date.now() - ORT.at > 60000) { ortFetch(true); }
+  };
+
   /* ---- 🎁 보물방 ---- */
   function decoPanelHtml() {
     return '<div class="card roomcard">' +
@@ -3295,7 +3556,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
       '<button class="btn primary" data-act="openDeco" data-mode="char">🎀 캐릭터 꾸미기</button>' +
       '<button class="btn ghost" data-act="openDeco" data-mode="room">🏠 내 방 꾸미기</button>' +
       '</div>' +
-      '<p class="hint" style="margin:11px 2px 0">포인트는 오늘 할 일을 모두 끝내면 <b>100 P</b>, 오늘 첫 미니게임을 끝내면 <b>20 P</b>씩 모여요. 모은 포인트로 캐릭터와 방을 꾸며요.</p>' +
+      '<p class="hint" style="margin:11px 2px 0">포인트는 오늘 할 일을 모두 끝내면 <b>100 P</b>, 오늘 첫 미니게임을 끝내면 <b>20 P</b>, 책꽂이에 새 책을 꽂으면 <b>10 P</b>, ORT 책을 한 권 봤다고 체크하면 <b>10 P</b>씩 모여요. 모은 포인트로 캐릭터와 방을 꾸며요.</p>' +
       '</div>';
   }
 
@@ -3956,6 +4217,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     }
     if (idx < 0) { return; }
     undoBuf = { kind: 'del', item: state.items[idx], index: idx };
+    /* 오늘 기본 항목을 손으로 지우면 그날 다시 만들지 않도록 기록 */
+    if (state.items[idx].date === todayKey()) { markDailyRemoved(state.items[idx].id); }
     state.items.splice(idx, 1);
     save();
     dropNews('done:' + id);
@@ -4064,6 +4327,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     if (undoBuf.kind === 'del') {
       var at = Math.min(undoBuf.index, state.items.length);
       state.items.splice(at, 0, undoBuf.item);
+      unmarkDailyRemoved(undoBuf.item.id);
     } else if (undoBuf.kind === 'sched') {
       state.schedule = undoBuf.prev;
     } else if (undoBuf.kind === 'cmt') {
@@ -4697,6 +4961,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
         render();
         break;
       case 'motion': toggleMotion(); break;
+      case 'ortGo': openOrt(); break;
       case 'goToday': goToday(); break;
       case 'toggle': toggleItem(el.getAttribute('data-id')); break;
       case 'del': delItem(el.getAttribute('data-id')); break;
@@ -4865,6 +5130,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     setTab('map');
     persist();
     startSync();
+    /* 가족 방과 한 번 맞춘 뒤에 ORT 진도를 읽어 포인트를 맞춘다 (처음 불러오기를 덮지 않도록) */
+    setTimeout(function () { ortFetch(); }, 2500);
     if (dailyAdded > 0) {
       setTimeout(function () { toast('오늘 할 일 ' + dailyAdded + '개를 새로 준비했어요 📚'); }, 700);
     }
@@ -4886,50 +5153,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
 </script>
 
 <script>
-/* ORT 영상 지도 진도 미리보기 (실패해도 숙제 앱 동작에는 영향 없음)
-   영어책 방이 나중에 그려지므로, 그릴 때마다 window.__ortPaint 로 숫자를 칠한다. */
+/* ORT 진도·포인트는 위 앱 스크립트 안에서 함께 처리한다 (window.__ortPaint).
+   돌아왔을 때(bfcache 포함) 포인트가 바로 맞도록 페이지가 다시 보일 때 진도를 한 번 더 읽는다. */
 (function () {
-  var ORT_URL = 'https://family-homework-4f0ef-default-rtdb.firebaseio.com/families/torchi-family-ort.json';
-  var TOTAL = 166;
-  var count = -1;
-  var fetchedAt = 0;
-
-  function paint() {
-    var prog = document.getElementById('ortProg');
-    if (!prog || count < 0) { return; }
-    prog.textContent = count + ' / ' + TOTAL + '권';
-    var fill = document.getElementById('ortFill');
-    if (fill) { fill.style.width = Math.round((count / TOTAL) * 100) + '%'; }
-  }
-
-  function update() {
-    if (typeof fetch !== 'function') { return; }
-    fetch(ORT_URL, { cache: 'no-store' }).then(function (r) {
-      return r.ok ? r.json() : null;
-    }).then(function (d) {
-      var done = (d && d.done && typeof d.done === 'object') ? d.done : {};
-      var n = 0;
-      for (var k in done) {
-        if (done[k] && k.indexOf('anime_') !== 0) { n++; }
-      }
-      if (n > TOTAL) { n = TOTAL; }
-      count = n;
-      fetchedAt = Date.now();
-      paint();
-    }).catch(function () { });
-  }
-
-  window.__ortPaint = function () {
-    paint();
-    if (!fetchedAt || Date.now() - fetchedAt > 60000) { update(); }
-  };
-
-  paint();
-  update();
+  function refresh() { if (window.__ortPaint) { window.__ortPaint(); } }
+  window.addEventListener('pageshow', refresh);
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible') { update(); }
+    if (document.visibilityState === 'visible') { refresh(); }
   });
-  window.addEventListener('pageshow', update);
 })();
 </script>
 </body>

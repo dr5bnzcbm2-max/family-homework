@@ -129,6 +129,13 @@
     transition: width 0.25s ease;
     border-radius: 999px;
   }
+  .pt-note {
+    margin: 8px 0 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .pt-note b { color: var(--accent); }
   .next-card {
     margin-top: 12px;
     padding: 12px 14px;
@@ -559,6 +566,7 @@
         <span id="total-stat">0 / 166권 (0%)</span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="total-fill"></div></div>
+      <p class="pt-note">✓ 봤어요를 누르면 숙제 앱 보물방에 책 1권당 <b>10 P</b>가 쌓여요.</p>
     </div>
     <div class="next-card" id="next-card"></div>
   </header>
@@ -926,7 +934,25 @@ let unseenOnly = false;
 let query = '';
 
 /* ================= 가족 실시간 연동 (Firebase Realtime Database) ================= */
-const ORT_URL = 'https://family-homework-4f0ef-default-rtdb.firebaseio.com/families/torchi-family-ort.json';
+/* 가족 방 코드는 숙제 앱과 같은 것을 쓴다 (?room= → 이 폰에 저장된 코드 → torchi-family).
+   그래야 방을 바꿔도 ORT 진도가 같은 방의 보물방 포인트와 이어진다. */
+const ROOM_KEY = 'familyHomeworkApp.room.v1';
+function detectRoom() {
+  const clean = (s) => String(s == null ? '' : s).trim()
+    .replace(/[.#$\[\]\/\u0000-\u001f\u007f]/g, '').replace(/\s+/g, '-').toLowerCase().slice(0, 40);
+  let fromUrl = '';
+  try {
+    const m = /[?&]room=([^&#]*)/.exec(location.search);
+    if (m) fromUrl = decodeURIComponent(m[1].replace(/\+/g, ' '));
+  } catch (e) { fromUrl = ''; }
+  const code = clean(fromUrl);
+  if (code) { try { localStorage.setItem(ROOM_KEY, code); } catch (e) { } return code; }
+  let saved = '';
+  try { saved = clean(localStorage.getItem(ROOM_KEY) || ''); } catch (e) { saved = ''; }
+  return saved || 'torchi-family';
+}
+const ROOM = detectRoom();
+const ORT_URL = 'https://family-homework-4f0ef-default-rtdb.firebaseio.com/families/' + encodeURIComponent(ROOM + '-ort') + '.json';
 const PREFIX = 'ort_';
 const TOTAL_BOOKS = 166;
 
