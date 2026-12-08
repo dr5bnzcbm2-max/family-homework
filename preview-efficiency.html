@@ -3047,7 +3047,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
         if (!r || !r.ok) { throw new Error('http ' + (r ? r.status : '?')); }
         return r.text();
       }).then(function (txt) {
-        if (room !== bsRoom()) { done(); return; }
+        if (room !== bsRoom()) {
+          done();
+          /* 그사이 가족 방 코드가 바뀌었으면 새 방 책꽂이를 다시 읽는다 */
+          setTimeout(function () { bsEnsureCounts(); }, 60);
+          return;
+        }
         var data = null;
         try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
         var next = {}, k, nb;
