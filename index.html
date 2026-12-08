@@ -807,7 +807,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
       <button class="navpill on" data-act="tab" data-tab="map" aria-current="page"><span class="ni">🗺️</span>전체 지도</button>
       <button class="navpill" data-act="tab" data-tab="homework"><span class="ni">📝</span>숙제</button>
       <button class="navpill" data-act="tab" data-tab="reading"><span class="ni">📖</span>독서</button>
-      <button class="navpill" data-act="tab" data-tab="english"><span class="ni">🔤</span>영어책</button>
+      <button class="navpill" data-act="tab" data-tab="english" title="영어책 · ORT 읽는 화면으로 바로 가기"><span class="ni">🔤</span>영어책</button>
       <button class="navpill" data-act="tab" data-tab="exercise"><span class="ni">⚽</span>운동</button>
       <button class="navpill" data-act="tab" data-tab="treasure"><span class="ni">🎁</span>보물방</button>
     </nav>
@@ -2511,8 +2511,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     var lab = '';
     for (i = 0; i < ROOM_KEYS.length; i++) {
       var k = ROOM_KEYS[i], c = CATS[k], rs = roomStat(k, all), sp = MAP_SPOTS[k];
-      var badge = rs.total ? (rs.done + '/' + rs.total) : '새 방';
-      lab += '<button class="flabel' + (rs.total && rs.done >= rs.total ? ' done' : '') + '" style="left:' + sp.x + '%;top:' + sp.y + '%" data-act="tab" data-tab="' + k + '" aria-label="' + c.name + ' 방으로 들어가기">' +
+      /* 영어책 방은 누르면 ORT 화면으로 가므로 진행 숫자 대신 ORT 라고 적는다 */
+      var badge = (k === 'english') ? 'ORT' : (rs.total ? (rs.done + '/' + rs.total) : '새 방');
+      lab += '<button class="flabel' + (rs.total && rs.done >= rs.total ? ' done' : '') + '" style="left:' + sp.x + '%;top:' + sp.y + '%" data-act="tab" data-tab="' + k + '" aria-label="' + c.name + ' 방으로 들어가기' + (k === 'english' ? ' (ORT 읽는 화면)' : '') + '">' +
         '<span class="fe">' + c.emoji + '</span>' + c.name + '<span class="fb">' + badge + '</span></button>';
     }
     var tsp = MAP_SPOTS.treasure;
@@ -3462,6 +3463,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     try { window.scrollTo(0, 0); } catch (e) { }
   }
 
+  /* 영어책 방 → ORT 영상 지도(ort.html). 위쪽 📚 ORT 버튼과 같은 곳으로 간다. */
+  function openOrt() {
+    try { window.location.assign('./ort.html'); }
+    catch (e) { window.location.href = './ort.html'; }
+  }
+
   /* ================= 토스트 / 축하 ================= */
   function toast(msg, label, act) {
     var t = $('toast');
@@ -4393,7 +4400,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
   /* ================= 이벤트 ================= */
   function handleAct(act, el) {
     switch (act) {
-      case 'tab': setTab(el.getAttribute('data-tab'), el.getAttribute('data-tr')); break;
+      case 'tab':
+        /* 🔤 영어책 방을 누르면 중간 할 일 화면 대신 ORT 읽는 화면(ort.html)으로 바로 간다 (2026-12-08 지시).
+           프로그램이 부르는 setTab 은 그대로 두어 '오늘 할 일 바로가기' 같은 기존 기능은 바뀌지 않는다. */
+        if (el.getAttribute('data-tab') === 'english') { openOrt(); break; }
+        setTab(el.getAttribute('data-tab'), el.getAttribute('data-tr')); break;
       case 'tr':
         TR.tab = el.getAttribute('data-tr') || 'stickers';
         render();
