@@ -3472,25 +3472,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
     return ids;
   }
 
-  /* 새로 본 책은 +10 P, 체크를 푼 책은 받은 만큼 돌려놓는다 (책마다 한 번) */
+  /* 새로 본 책에만 +10 P. 책마다 한 번만 적립하고(ortPaid 에 기록),
+     체크를 풀었다 다시 체크해도 또 적립되지는 않는다.
+     이미 받은 포인트는 깎지 않는다 — 진도 기록이 지워지거나 다른 폰의 오래된 상태가 와도
+     아이가 모은 포인트가 줄어드는 일이 없게 한다. */
   function ortAward(ids) {
-    var got = 0, back = 0, i, id, map = {};
+    var got = 0, i, id;
     for (i = 0; i < ids.length; i++) {
       id = ids[i];
-      map[id] = 1;
       if (state.ortPaid[id]) { continue; }
       state.ortPaid[id] = 1;
       state.points += ORT_PTS;
       got++;
     }
-    for (id in state.ortPaid) {
-      if (!state.ortPaid.hasOwnProperty(id) || map[id]) { continue; }
-      delete state.ortPaid[id];
-      var cut = Math.min(ORT_PTS, state.points);
-      state.points -= cut;
-      if (cut > 0) { back++; }
-    }
-    return { got: got, back: back };
+    return { got: got };
   }
 
   function paintPoints() {
@@ -3522,13 +3517,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
       ORT.count = Math.min(ORT_TOTAL, ids.length);
       ORT.at = Date.now();
       var res = ortAward(ids);
-      if (res.got || res.back) {
+      if (res.got) {
         save();
         paintPoints();
-        if (!quiet) {
-          if (res.got) { toast('📚 ORT ' + res.got + '권 봤어요! 보물방 포인트 +' + (res.got * ORT_PTS) + ' P'); }
-          else { toast('ORT 기록이 바뀌어 포인트 ' + (res.back * ORT_PTS) + ' P를 돌려놨어요'); }
-        }
+        if (!quiet) { toast('📚 ORT ' + res.got + '권 봤어요! 보물방 포인트 +' + (res.got * ORT_PTS) + ' P'); }
       }
       ortPaint();
       renderTodaySum();
