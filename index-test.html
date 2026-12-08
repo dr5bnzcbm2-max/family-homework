@@ -663,13 +663,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
 .bstier:first-child .bsback{border-radius:3px 3px 0 0}
 .bsback{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(150,110,70,.09) 0 2px,rgba(150,110,70,0) 2px 13px),linear-gradient(180deg,#FCF2DE,#F6E8CE 72%,#F0DEC0)}
 .bsback:after{content:'';position:absolute;inset:0;box-shadow:inset 0 6px 8px -4px rgba(90,60,25,.42)}
-.bsrow{position:relative;display:flex;align-items:flex-end;gap:6px;min-height:96px;z-index:1}
+.bsrow{position:relative;display:flex;align-items:flex-end;gap:6px;min-height:126px;z-index:1}
 .bsboard{position:relative;height:8px;margin:0 -1px;border-radius:2px 2px 3px 3px;z-index:2;background:linear-gradient(180deg,#EFCDA2,#CE9F67 46%,#B07F46);box-shadow:0 5px 7px rgba(80,50,20,.38),inset 0 1px 0 rgba(255,255,255,.65)}
 .bsboard.thud{animation:bsThud .45s ease}
 @keyframes bsThud{0%,100%{transform:translateY(0)}28%{transform:translateY(2px) scaleY(.9)}62%{transform:translateY(-1px)}}
 
 /* 선반 위 책 */
-.book{display:block;flex:0 0 calc((100% - 12px)/3);width:calc((100% - 12px)/3);min-width:0;padding:0;border:0;background:none;text-align:left;-webkit-tap-highlight-color:transparent;transform-origin:bottom center}
+.book{display:block;flex:0 0 calc((100% - 6px)/2);width:calc((100% - 6px)/2);min-width:0;padding:0;border:0;background:none;text-align:left;-webkit-tap-highlight-color:transparent;transform-origin:bottom center}
 .book:active{transform:translateY(1px)}
 .bcover{display:block;position:relative;width:100%;aspect-ratio:3/4;border-radius:2px 6px 6px 2px;overflow:hidden;background:#EEF4F9;transform:rotate(var(--tilt,0deg));box-shadow:2px 5px 9px rgba(110,80,45,.30),inset 0 0 0 1px rgba(255,255,255,.22)}
 .bcover img{display:block;width:100%;height:100%;object-fit:cover}
@@ -2815,7 +2815,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 
 
   /* 선반(단)별로 책을 꽂는다. 한 단에 3권씩. */
   function bsShelfHtml() {
-    var list = bsList(), i, b, per = 3;
+    var list = bsList(), i, b, per = 2;
     var tiers = Math.max(2, Math.ceil(list.length / per));
     var html = '', t, start, end, cnt, row, isNew, last;
     for (t = 0; t < tiers; t++) {
